@@ -1,0 +1,2948 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>UPSC CSE Complete Tracker — Prelims + Mains + Sociology</title>
+  <style>
+    /* ==================== 1. DESIGN TOKENS & THEMES ==================== */
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --input-bg: #ffffff;
+      --input-text: #0f172a;
+      --input-border: #cbd5e1;
+      --input-placeholder: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-text: #3730a3;
+
+      --success: #10b981;
+      --success-soft: #ecfdf5;
+      --success-text: #065f46;
+
+      --warning: #f59e0b;
+      --warning-soft: #fffbeb;
+      --warning-text: #92400e;
+
+      --danger: #ef4444;
+      --danger-soft: #fef2f2;
+      --danger-text: #991b1b;
+
+      --info: #0ea5e9;
+      --info-soft: #f0f9ff;
+      --info-text: #075985;
+
+      /* Stage Colors */
+      --stg-pre: #3b82f6;
+      --stg-pre-soft: rgba(59, 130, 246, 0.14);
+      --stg-pre-text: #1d4ed8;
+      --stg-mains: #8b5cf6;
+      --stg-mains-soft: rgba(139, 92, 246, 0.14);
+      --stg-mains-text: #6d28d9;
+      --stg-soc: #10b981;
+      --stg-soc-soft: rgba(16, 185, 129, 0.14);
+      --stg-soc-text: #047857;
+      --stg-qual: #f59e0b;
+      --stg-qual-soft: rgba(245, 158, 11, 0.14);
+      --stg-qual-text: #b45309;
+
+      --sidebar-bg: #0f172a;
+      --sidebar-text: #cbd5e1;
+      --sidebar-hover: #1e293b;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.22);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-full: 9999px;
+      --sidebar-w: 252px;
+      --bottom-nav-h: 64px;
+    }
+
+    html.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --input-bg: #0f172a;
+      --input-text: #f1f5f9;
+      --input-border: #334155;
+      --input-placeholder: #94a3b8;
+      --border: #1f2937;
+      --border-strong: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-soft: #64748b;
+
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(99, 102, 241, 0.16);
+      --primary-text: #c7d2fe;
+
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.16);
+      --success-text: #6ee7b7;
+
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.16);
+      --warning-text: #fcd34d;
+
+      --danger: #f43f5e;
+      --danger-soft: rgba(244, 63, 94, 0.16);
+      --danger-text: #fda4af;
+
+      --info: #38bdf8;
+      --info-soft: rgba(56, 189, 248, 0.16);
+      --info-text: #7dd3fc;
+
+      --stg-pre: #60a5fa;
+      --stg-pre-soft: rgba(96, 165, 250, 0.18);
+      --stg-pre-text: #bfdbfe;
+      --stg-mains: #a78bfa;
+      --stg-mains-soft: rgba(167, 139, 250, 0.18);
+      --stg-mains-text: #ddd6fe;
+      --stg-soc: #34d399;
+      --stg-soc-soft: rgba(52, 211, 153, 0.18);
+      --stg-soc-text: #a7f3d0;
+      --stg-qual: #fbbf24;
+      --stg-qual-soft: rgba(251, 191, 36, 0.18);
+      --stg-qual-text: #fde68a;
+
+      --sidebar-bg: #090e1a;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.65);
+    }
+
+    /* ==================== 2. RESET & MOBILE-FIRST SHELL ==================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    button { font-family: inherit; font-size: inherit; color: inherit; cursor: pointer; border: none; background: none; transition: background-color 0.15s, border-color 0.15s, color 0.15s, opacity 0.15s; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    svg { display: block; flex-shrink: 0; pointer-events: none; }
+
+    input, select, textarea {
+      font-family: inherit;
+      font-size: 14px;
+      background-color: var(--input-bg);
+      color: var(--input-text);
+      border: 1px solid var(--input-border);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input::placeholder, textarea::placeholder { color: var(--input-placeholder); opacity: 1; }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+    input[type="checkbox"] { width: 16px; height: 16px; padding: 0; accent-color: var(--primary); cursor: pointer; flex-shrink: 0; }
+    textarea { resize: vertical; }
+
+    .app-shell { display: block; width: 100%; min-height: 100vh; }
+    .sidebar { display: none !important; }
+    .main-col { display: block; width: 100%; min-width: 0; }
+    .main-content {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 14px calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 28px) 14px;
+    }
+
+    /* ==================== 3. STICKY HEADER & SYNC PILL ==================== */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      width: 100%;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+    .header-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+    .header-title { font-size: 15.5px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: var(--radius-full);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+    }
+    .sync-pill.cloud { background: var(--success-soft); color: var(--success-text); border-color: rgba(16,185,129,0.3); }
+    .sync-pill.saving { background: var(--info-soft); color: var(--info-text); border-color: rgba(56,189,248,0.35); }
+    .sync-pill.local { background: var(--warning-soft); color: var(--warning-text); border-color: rgba(245,158,11,0.35); }
+    .sync-pill.error { background: var(--danger-soft); color: var(--danger-text); border-color: rgba(244,63,94,0.35); }
+    .sync-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+    .sync-pill.saving .sync-dot { animation: syncPulse 1s infinite ease-in-out; }
+    @keyframes syncPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.75); } }
+
+    /* ==================== 4. MOBILE BOTTOM NAV ==================== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      height: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px));
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      z-index: 100;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.22);
+    }
+    .bottom-nav-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 6px 2px;
+    }
+    .bottom-nav-btn.active { color: var(--primary); font-weight: 700; }
+    .bottom-nav-dot {
+      position: absolute;
+      top: 6px;
+      right: calc(50% - 18px);
+      background: var(--danger);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: var(--radius-full);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==================== 5. STAGE & PAPER FILTER PILLS ==================== */
+    .pill-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; width: 100%; scrollbar-width: none; margin-bottom: 10px; }
+    .pill-scroll::-webkit-scrollbar { display: none; }
+    .stage-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+    }
+    .stage-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .stage-pill.active[data-stage="all"] { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .stage-pill.active[data-stage="prelims"] { background: var(--stg-pre); border-color: var(--stg-pre); color: #fff; }
+    .stage-pill.active[data-stage="mains"] { background: var(--stg-mains); border-color: var(--stg-mains); color: #fff; }
+    .stage-pill.active[data-stage="sociology"] { background: var(--stg-soc); border-color: var(--stg-soc); color: #fff; }
+    .stage-pill.active[data-stage="qualifying"] { background: var(--stg-qual); border-color: var(--stg-qual); color: #0f172a; }
+    .stage-pill.active .stage-dot { background: currentColor !important; }
+
+    .paper-pill {
+      padding: 5px 11px;
+      border-radius: var(--radius-full);
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .paper-pill.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-text); }
+
+    /* ==================== 6. BUTTONS, BADGES & CARDS ==================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-sm { padding: 7px 10px; font-size: 12px; }
+    .btn-xs { padding: 5px 8px; font-size: 11.5px; }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border-strong); }
+    .btn-danger { background: var(--danger); color: #ffffff; }
+    .btn-danger-soft { background: var(--danger-soft); color: var(--danger-text); }
+    .btn-success-soft { background: var(--success-soft); color: var(--success-text); }
+    .btn-warning-soft { background: var(--warning-soft); color: var(--warning-text); }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .icon-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .icon-btn-sm { width: 30px; height: 30px; }
+    .icon-btn-danger { background: var(--danger-soft); border-color: rgba(244, 63, 94, 0.25); color: var(--danger-text); }
+    .icon-btn-danger:hover { border-color: var(--danger); color: var(--danger); }
+
+    .badge { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: var(--radius-full); font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .badge-primary { background: var(--primary-soft); color: var(--primary-text); }
+    .badge-success { background: var(--success-soft); color: var(--success-text); }
+    .badge-warning { background: var(--warning-soft); color: var(--warning-text); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger-text); }
+    .badge-info { background: var(--info-soft); color: var(--info-text); }
+    .badge-neutral { background: var(--surface-alt); color: var(--text-muted); border: 1px solid var(--border); }
+    .badge-pre { background: var(--stg-pre-soft); color: var(--stg-pre-text); }
+    .badge-mains { background: var(--stg-mains-soft); color: var(--stg-mains-text); }
+    .badge-soc { background: var(--stg-soc-soft); color: var(--stg-soc-text); }
+    .badge-qual { background: var(--stg-qual-soft); color: var(--stg-qual-text); }
+
+    .view-section { display: none; flex-direction: column; gap: 13px; width: 100%; }
+    .view-section.active { display: flex; }
+
+    .card { width: 100%; max-width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 14px; box-shadow: var(--shadow-sm); }
+    .card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .card-title { font-size: 14.5px; font-weight: 800; color: var(--text); }
+    .card-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    /* ==================== 7. SYNC BANNER, TARGETS & KPIs ==================== */
+    .sync-banner {
+      width: 100%;
+      background: linear-gradient(135deg, var(--primary-soft), var(--surface));
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .sync-btn-row { display: flex; gap: 8px; width: 100%; }
+    .sync-btn-row .btn { flex: 1; }
+
+    .targets-bar {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .targets-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .target-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 6px 8px;
+    }
+    .target-chip label { font-size: 11px; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
+    .target-num { width: 46px !important; padding: 3px 4px !important; text-align: center; font-weight: 800; font-size: 13px; color: var(--primary) !important; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; width: 100%; }
+    .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .kpi-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+    .kpi-icon { width: 28px; height: 28px; border-radius: var(--radius-sm); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .kpi-val { font-size: 20px; font-weight: 800; line-height: 1.1; }
+    .kpi-sub { font-size: 11.5px; color: var(--text-muted); }
+    .progress-track { width: 100%; height: 6px; background: var(--surface-alt); border-radius: var(--radius-full); overflow: hidden; margin-top: 2px; }
+    .progress-fill { height: 100%; background: var(--primary); border-radius: var(--radius-full); transition: width 0.25s; }
+
+    .stage-group-title { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin: 6px 0 8px 2px; display: flex; align-items: center; gap: 6px; }
+    .paper-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; width: 100%; margin-bottom: 10px; }
+    .paper-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 11px 12px; display: flex; flex-direction: column; gap: 6px; cursor: pointer; text-align: left; }
+    .paper-card:hover { border-color: var(--primary); }
+
+    .charts-grid { display: grid; grid-template-columns: 1fr; gap: 14px; width: 100%; }
+    .chart-box { width: 100%; overflow-x: auto; }
+    .chart-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-size: 11.5px; color: var(--text-muted); }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-swatch { width: 10px; height: 10px; border-radius: 3px; }
+
+    /* ==================== 8. SYLLABUS, TESTS & REVIEW ==================== */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; align-items: center; }
+    .filter-bar > input, .filter-bar > select { flex: 1 1 130px; }
+
+    .list-stack { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+
+    .module-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; width: 100%; }
+    .module-header { width: 100%; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; background: var(--surface-alt); border-bottom: 1px solid var(--border); text-align: left; }
+    .module-header-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
+    .module-title-wrap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+    .module-title { font-size: 13.5px; font-weight: 800; color: var(--text); }
+    .module-body.collapsed { display: none; }
+
+    .module-manage-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 14px;
+      background: rgba(99, 102, 241, 0.05);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .module-manage-label { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .module-manage-actions { display: flex; align-items: center; gap: 6px; }
+    .module-footer-bar {
+      padding: 10px 14px;
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+    }
+
+    .topic-row { padding: 11px 14px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+    .topic-row:last-child { border-bottom: none; }
+    .topic-name { font-size: 13.5px; font-weight: 700; color: var(--text); }
+    .topic-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .topic-btns { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .chk-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .chk-label { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: var(--text-muted); cursor: pointer; }
+
+    .test-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 13px; display: flex; flex-direction: column; gap: 10px; }
+    .test-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .test-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 11.5px; color: var(--text-muted); margin-bottom: 4px; }
+    .test-title { font-size: 14px; font-weight: 800; color: var(--text); }
+    .test-stats-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px; text-align: center; }
+    .stat-mini-label { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); }
+    .stat-mini-val { font-size: 13px; font-weight: 800; margin-top: 2px; }
+    .test-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+    .mistake-grid { display: grid; grid-template-columns: 1fr; gap: 10px; width: 100%; }
+    .mistake-card { background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .mistake-card.mastered { border-color: rgba(16,185,129,0.45); background: var(--success-soft); }
+    .mistake-card.revised { border-color: rgba(56,189,248,0.45); background: var(--info-soft); }
+    .mistake-fact { background: var(--surface); border-left: 3px solid var(--success); padding: 8px 10px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: 12.5px; }
+
+    /* ==================== 9. MODALS & TOAST ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.74);
+      z-index: 150;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+    .modal-sm { max-width: 440px; }
+    .modal-header { padding: 13px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .modal-title { font-size: 15px; font-weight: 800; }
+    .modal-body { padding: 14px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+    .modal-footer { padding: 12px 16px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; background: var(--surface-alt); }
+
+    .sync-code-card { background: var(--surface-alt); border: 1px solid var(--border-strong); border-radius: var(--radius-md); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .field-label { display: block; font-size: 11.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+    .field-hint { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+
+    .calc-preview { background: var(--primary-soft); border: 1px solid rgba(99,102,241,0.3); border-radius: var(--radius-md); padding: 10px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; }
+    .calc-label { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--primary-text); opacity: 0.85; }
+    .calc-val { font-size: 13.5px; font-weight: 800; color: var(--primary-text); margin-top: 2px; }
+
+    details.code-details { background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 8px 10px; }
+    details.code-details summary { font-size: 12.5px; font-weight: 700; cursor: pointer; color: var(--primary-text); list-style: none; display: flex; align-items: center; justify-content: space-between; }
+    details.code-details pre { margin-top: 8px; background: #090e1a; color: #e2e8f0; padding: 10px; border-radius: var(--radius-sm); font-size: 11px; overflow-x: auto; max-height: 220px; line-height: 1.4; }
+
+    .toast {
+      position: fixed;
+      bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 16px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      padding: 10px 16px;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 200;
+      box-shadow: var(--shadow-lg);
+      display: none;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.show { display: inline-flex; }
+    .empty-state { text-align: center; padding: 24px 12px; color: var(--text-muted); font-size: 13px; }
+
+    /* ==================== 10. DESKTOP RESPONSIVE (>= 900px) ==================== */
+    @media (min-width: 900px) {
+      .app-shell { display: flex; min-height: 100vh; }
+      .sidebar {
+        display: flex !important;
+        width: var(--sidebar-w);
+        background: var(--sidebar-bg);
+        color: var(--sidebar-text);
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 60;
+        border-right: 1px solid rgba(255,255,255,0.08);
+      }
+      .sidebar-brand { padding: 18px 16px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+      .brand-icon { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, #4f46e5, #10b981); color: #fff; display: flex; align-items: center; justify-content: center; }
+      .brand-title { font-size: 14.5px; font-weight: 800; color: #fff; }
+      .brand-sub { font-size: 11px; color: #94a3b8; }
+      .sidebar-nav { padding: 14px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+      .nav-item { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: var(--radius-md); font-size: 13.5px; font-weight: 600; color: var(--sidebar-text); }
+      .nav-item-left { display: flex; align-items: center; gap: 10px; }
+      .nav-item:hover { background: var(--sidebar-hover); color: #fff; }
+      .nav-item.active { background: var(--primary); color: #fff; }
+      .nav-badge { background: var(--danger); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: var(--radius-full); }
+      .sidebar-footer { padding: 12px; border-top: 1px solid rgba(255,255,255,0.08); }
+
+      .main-col { flex: 1; min-width: 0; margin-left: var(--sidebar-w); }
+      .main-content { padding: 20px 24px 36px 24px; }
+      .bottom-nav { display: none !important; }
+      .top-header { padding: 12px 24px; }
+      .kpi-grid { grid-template-columns: repeat(6, 1fr); gap: 10px; }
+      .paper-grid { grid-template-columns: repeat(4, 1fr); }
+      .charts-grid { grid-template-columns: 1.6fr 1fr; }
+      .mistake-grid { grid-template-columns: 1fr 1fr; }
+      .topic-row { flex-direction: row; align-items: center; justify-content: space-between; }
+      .toast { bottom: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== DESKTOP SIDEBAR ==================== -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <div>
+          <div class="brand-title">UPSC CSE Master</div>
+          <div class="brand-sub">Prelims • Mains • Sociology</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item active" data-action="switch-tab" data-tab="dashboard" data-nav="dashboard">
+          <span class="nav-item-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+            Dashboard
+          </span>
+        </button>
+        <button type="button" class="nav-item" data-action="switch-tab" data-tab="syllabus" data-nav="syllabus">
+          <span class="nav-item-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            Complete Syllabus
+          </span>
+        </button>
+        <button type="button" class="nav-item" data-action="switch-tab" data-tab="tests" data-nav="tests">
+          <span class="nav-item-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Test Series
+          </span>
+        </button>
+        <button type="button" class="nav-item" data-action="switch-tab" data-tab="review" data-nav="review">
+          <span class="nav-item-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            Mistake &amp; Value-Add
+          </span>
+          <span id="sidebar-pending-badge" class="nav-badge" style="display:none;">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="nav-item" data-action="open-modal" data-modal="data-modal">
+          <span class="nav-item-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            Cloud Sync &amp; Backup
+          </span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN COLUMN ==================== -->
+    <div class="main-col">
+      <!-- Sticky Top Header -->
+      <header class="top-header">
+        <div class="header-left">
+          <h1 id="header-title" class="header-title">Dashboard</h1>
+          <button type="button" id="sync-pill" class="sync-pill local" data-action="open-modal" data-modal="data-modal" title="Google Sheets Cloud Sync">
+            <span class="sync-dot"></span>
+            <span id="sync-text">Local Only</span>
+          </button>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="icon-btn" data-action="open-modal" data-modal="data-modal" title="Sync &amp; Backup" aria-label="Sync and Backup">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          </button>
+          <button type="button" class="icon-btn" data-action="toggle-theme" title="Toggle Theme" aria-label="Toggle Theme">
+            <svg id="theme-icon-moon" style="display:none;" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg id="theme-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" data-action="open-test-modal">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Log Test
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Dynamic Views -->
+      <main class="main-content">
+        <!-- Global Stage Switcher Bar -->
+        <div class="pill-scroll">
+          <button type="button" class="stage-pill active" data-action="set-stage" data-stage="all">All Stages</button>
+          <button type="button" class="stage-pill" data-action="set-stage" data-stage="prelims"><span class="stage-dot" style="background:var(--stg-pre);"></span>Prelims</button>
+          <button type="button" class="stage-pill" data-action="set-stage" data-stage="mains"><span class="stage-dot" style="background:var(--stg-mains);"></span>Mains GS &amp; Essay</button>
+          <button type="button" class="stage-pill" data-action="set-stage" data-stage="sociology"><span class="stage-dot" style="background:var(--stg-soc);"></span>Sociology Optional</button>
+          <button type="button" class="stage-pill" data-action="set-stage" data-stage="qualifying"><span class="stage-dot" style="background:var(--stg-qual);"></span>Qualifying</button>
+        </div>
+
+        <!-- ==================== 1. DASHBOARD VIEW ==================== -->
+        <section id="view-dashboard" class="view-section active">
+          <!-- Cloud Sync Banner -->
+          <div id="sync-setup-banner" class="sync-banner">
+            <div>
+              <div class="card-title" style="color:var(--primary-text);">Connect Google Sheets Cloud Sync</div>
+              <div class="card-sub">Paste your Google Apps Script Web App URL &amp; a Sync Code to persist Prelims, Mains &amp; Sociology progress across devices. (Tap Database icon to copy <code>Code.gs</code>)</div>
+            </div>
+            <input id="banner-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" />
+            <input id="banner-sync-input" type="text" placeholder="Personal Sync Code (e.g. ankit-cse-26)" autocomplete="off" />
+            <div class="sync-btn-row">
+              <button type="button" class="btn btn-secondary btn-sm" data-action="open-modal" data-modal="data-modal">Get Code.gs</button>
+              <button type="button" class="btn btn-primary btn-sm" data-action="connect-sheet" data-url-input="banner-url-input" data-code-input="banner-sync-input">Connect &amp; Sync</button>
+            </div>
+          </div>
+
+          <!-- Editable Target Benchmarks -->
+          <div class="targets-bar">
+            <div>
+              <div class="card-title">UPSC CSE Target Benchmarks</div>
+              <div class="card-sub">Prelims (+2/-0.67 &amp; CSAT 33%) · Mains Merit (1750 Marks) · Sociology Optional (500 Marks)</div>
+            </div>
+            <div class="targets-grid">
+              <div class="target-chip">
+                <label for="tgt-pre">Prelims GS %</label>
+                <input id="tgt-pre" class="target-num" type="number" min="30" max="95" value="55" />
+              </div>
+              <div class="target-chip">
+                <label for="tgt-mains">Mains GS %</label>
+                <input id="tgt-mains" class="target-num" type="number" min="25" max="85" value="45" />
+              </div>
+              <div class="target-chip">
+                <label for="tgt-soc">Sociology %</label>
+                <input id="tgt-soc" class="target-num" type="number" min="30" max="85" value="60" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 6 Summary KPI Cards -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Syllabus Done</span>
+                <span class="kpi-icon" style="background:var(--primary-soft);color:var(--primary);">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                </span>
+              </div>
+              <div id="kpi-syl-pct" class="kpi-val">0%</div>
+              <div id="kpi-syl-sub" class="kpi-sub">0 / 0 topics</div>
+              <div class="progress-track"><div id="kpi-syl-bar" class="progress-fill" style="width:0%"></div></div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">PYQs Solved</span>
+                <span class="kpi-icon" style="background:var(--info-soft);color:var(--info);">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                </span>
+              </div>
+              <div id="kpi-pyq-pct" class="kpi-val">0%</div>
+              <div id="kpi-pyq-sub" class="kpi-sub">0 / 0 topics</div>
+              <div class="progress-track"><div id="kpi-pyq-bar" class="progress-fill" style="width:0%;background:var(--info);"></div></div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Prelims Avg</span>
+                <span class="kpi-icon" style="background:var(--stg-pre-soft);color:var(--stg-pre);">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                </span>
+              </div>
+              <div id="kpi-pre-avg" class="kpi-val">—</div>
+              <div id="kpi-pre-sub" class="kpi-sub">Acc: —</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Mains + Soc Avg</span>
+                <span class="kpi-icon" style="background:var(--stg-soc-soft);color:var(--stg-soc);">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                </span>
+              </div>
+              <div id="kpi-mains-avg" class="kpi-val">—</div>
+              <div id="kpi-mains-sub" class="kpi-sub">Soc: —</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Tests Logged</span>
+                <span class="kpi-icon" style="background:var(--stg-mains-soft);color:var(--stg-mains);">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                </span>
+              </div>
+              <div id="kpi-tests-count" class="kpi-val">0</div>
+              <div id="kpi-tests-sub" class="kpi-sub">Pre: 0 · Mains: 0</div>
+            </div>
+
+            <button type="button" class="kpi-card" style="text-align:left;" data-action="switch-tab" data-tab="review">
+              <div class="kpi-top" style="width:100%;">
+                <span class="kpi-label">Pending Review</span>
+                <span class="kpi-icon" style="background:var(--danger-soft);color:var(--danger);">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                </span>
+              </div>
+              <div id="kpi-pending" class="kpi-val">0</div>
+              <div id="kpi-pending-sub" class="kpi-sub">0 mistakes unrevised</div>
+            </button>
+          </div>
+
+          <!-- Paper-wise Progress Grid (Grouped by Stage) -->
+          <div id="paper-progress-container"></div>
+
+          <!-- Pure SVG Charts -->
+          <div class="charts-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Test Score % Trend (Prelims vs Mains)</div>
+                  <div class="card-sub">Score percentage across logged tests</div>
+                </div>
+              </div>
+              <div id="chart-trend" class="chart-box"></div>
+              <div class="chart-legend">
+                <span class="legend-item"><span class="legend-swatch" style="background:#3b82f6;"></span>Prelims Net %</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:#10b981;"></span>Mains / Sociology %</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Mistake Root Causes</div>
+                  <div class="card-sub">Breakdown from Mistake &amp; Value-Add Log</div>
+                </div>
+              </div>
+              <div id="chart-mistakes" class="chart-box"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 2. SYLLABUS VIEW ==================== -->
+        <section id="view-syllabus" class="view-section">
+          <div id="syl-paper-pills" class="pill-scroll"></div>
+          <div class="filter-bar">
+            <input id="syl-search" type="search" placeholder="Search topic, thinker, or module..." />
+            <select id="syl-status-filter" style="flex:0 1 145px;">
+              <option value="all">All Status</option>
+              <option value="Not Started">Not Started</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Revised">Revised</option>
+              <option value="Mastered">Mastered</option>
+              <option value="pyq-pending">PYQs Pending</option>
+            </select>
+            <button type="button" class="btn btn-primary btn-sm" data-action="open-topic-modal">+ Add Topic</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-action="open-module-modal">+ Add Module</button>
+          </div>
+          <div id="syllabus-list" class="list-stack"></div>
+        </section>
+
+        <!-- ==================== 3. TEST SERIES VIEW ==================== -->
+        <section id="view-tests" class="view-section">
+          <div id="test-paper-pills" class="pill-scroll"></div>
+          <div class="filter-bar">
+            <input id="test-search" type="search" placeholder="Search test title, institute, or notes..." />
+            <select id="test-sort" style="flex:0 1 150px;">
+              <option value="date-desc">Newest First</option>
+              <option value="date-asc">Oldest First</option>
+              <option value="score-desc">Highest Score %</option>
+              <option value="score-asc">Lowest Score %</option>
+            </select>
+          </div>
+          <div id="tests-list" class="list-stack"></div>
+        </section>
+
+        <!-- ==================== 4. REVIEW & MISTAKES VIEW ==================== -->
+        <section id="view-review" class="view-section">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Mistake Notebook &amp; Value-Addition Log</div>
+                <div class="card-sub">Log missed Prelims facts, Mains thinkers, case studies, data &amp; diagrams</div>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" data-action="open-mistake-modal">+ Add Entry</button>
+            </div>
+
+            <div class="filter-bar" style="margin-bottom:12px;">
+              <input id="mistake-search" type="search" placeholder="Search concepts, thinkers, facts..." />
+              <select id="mistake-paper-filter">
+                <option value="all">All Papers</option>
+              </select>
+              <select id="mistake-status-filter" style="flex:0 1 140px;">
+                <option value="all">All Status</option>
+                <option value="Needs Revision">Needs Revision</option>
+                <option value="Revised">Revised</option>
+                <option value="Mastered">Mastered</option>
+              </select>
+            </div>
+
+            <div id="mistakes-list" class="mistake-grid"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
+    <nav class="bottom-nav">
+      <button type="button" class="bottom-nav-btn active" data-action="switch-tab" data-tab="dashboard" data-nav="dashboard">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        <span>Dashboard</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-action="switch-tab" data-tab="syllabus" data-nav="syllabus">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        <span>Syllabus</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-action="switch-tab" data-tab="tests" data-nav="tests">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <span>Tests</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-action="switch-tab" data-tab="review" data-nav="review">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        <span>Review</span>
+        <span id="mobile-pending-badge" class="bottom-nav-dot" style="display:none;">0</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== MODAL: DUAL-MODE LOG / EDIT TEST ==================== -->
+  <div id="test-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <div id="test-modal-title" class="modal-title">Log UPSC CSE Test</div>
+        <button type="button" class="icon-btn" data-action="close-modal" data-modal="test-modal" aria-label="Close">✕</button>
+      </div>
+      <form id="test-form" style="display:flex;flex-direction:column;overflow:hidden;">
+        <div class="modal-body">
+          <input type="hidden" id="t-id" />
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label">Paper</label>
+              <select id="t-paper"></select>
+            </div>
+            <div>
+              <label class="field-label">Test Preset / Type</label>
+              <select id="t-preset"></select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label">Date</label>
+              <input id="t-date" type="date" required />
+            </div>
+            <div>
+              <label class="field-label">Source / Institute</label>
+              <input id="t-source" type="text" placeholder="e.g., Vision, Forum, Sleepy, Self" />
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label">Test Title / Topic</label>
+            <input id="t-title" type="text" placeholder="e.g., Sociology P1 Sectional: Thinkers" required />
+          </div>
+
+          <!-- PRELIMS OBJECTIVE INPUTS -->
+          <div id="t-prelims-box" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="form-grid-3">
+              <div>
+                <label class="field-label">Total Qs</label>
+                <input id="t-total-qs" type="number" min="1" max="200" value="100" />
+              </div>
+              <div>
+                <label class="field-label" style="color:var(--success);">Correct</label>
+                <input id="t-correct" type="number" min="0" value="0" />
+              </div>
+              <div>
+                <label class="field-label" style="color:var(--danger);">Wrong</label>
+                <input id="t-wrong" type="number" min="0" value="0" />
+              </div>
+            </div>
+            <div id="t-pre-err" style="display:none;color:var(--danger);font-size:12px;font-weight:700;">
+              Correct + Wrong cannot exceed Total Questions.
+            </div>
+            <div class="calc-preview">
+              <div><div class="calc-label">Unatt.</div><div id="calc-pre-unatt" class="calc-val">100</div></div>
+              <div><div class="calc-label">Net Marks</div><div id="calc-pre-net" class="calc-val">0.00 / 200</div></div>
+              <div><div class="calc-label">Net %</div><div id="calc-pre-pct" class="calc-val">0.0%</div></div>
+              <div><div class="calc-label">Accuracy</div><div id="calc-pre-acc" class="calc-val">0%</div></div>
+            </div>
+          </div>
+
+          <!-- MAINS DESCRIPTIVE INPUTS -->
+          <div id="t-mains-box" style="display:none;flex-direction:column;gap:10px;">
+            <div class="form-grid-2">
+              <div>
+                <label class="field-label" style="color:var(--success);">Marks Scored</label>
+                <input id="t-marks-scored" type="number" step="0.5" min="0" value="0" />
+              </div>
+              <div>
+                <label class="field-label">Max Marks</label>
+                <input id="t-max-marks" type="number" step="1" min="1" value="250" />
+              </div>
+            </div>
+            <div class="form-grid-3">
+              <div>
+                <label class="field-label">Qs Attempted</label>
+                <input id="t-qs-att" type="number" min="0" value="20" />
+              </div>
+              <div>
+                <label class="field-label">Total Qs</label>
+                <input id="t-qs-tot" type="number" min="1" value="20" />
+              </div>
+              <div>
+                <label class="field-label">Time (mins)</label>
+                <input id="t-time-mins" type="number" min="1" max="300" value="180" />
+              </div>
+            </div>
+            <div class="calc-preview" style="grid-template-columns:repeat(3,1fr);">
+              <div><div class="calc-label">Score</div><div id="calc-m-score" class="calc-val">0 / 250</div></div>
+              <div><div class="calc-label">Score %</div><div id="calc-m-pct" class="calc-val">0.0%</div></div>
+              <div><div class="calc-label">Completion</div><div id="calc-m-comp" class="calc-val">20/20 Qs</div></div>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label">Review Status</label>
+              <select id="t-review-status">
+                <option value="Pending Review">Pending Review</option>
+                <option value="Reviewed">Reviewed</option>
+              </select>
+            </div>
+            <div id="t-pre-time-wrap">
+              <label class="field-label">Time Taken (mins)</label>
+              <input id="t-pre-time" type="number" min="1" max="300" placeholder="e.g., 110" />
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label">Notes / Mentor Feedback</label>
+            <textarea id="t-notes" rows="3" placeholder="Key takeaways, thinkers/diagrams to add, elimination errors..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-action="close-modal" data-modal="test-modal">Cancel</button>
+          <button type="submit" id="t-save-btn" class="btn btn-primary">Save Test</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD / EDIT TOPIC ==================== -->
+  <div id="topic-modal" class="modal-backdrop">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <div id="topic-modal-title" class="modal-title">Add Topic(s)</div>
+        <button type="button" class="icon-btn" data-action="close-modal" data-modal="topic-modal">✕</button>
+      </div>
+      <form id="topic-form" style="display:flex;flex-direction:column;overflow:hidden;">
+        <div class="modal-body">
+          <input type="hidden" id="tp-orig-mod" />
+          <input type="hidden" id="tp-edit-id" />
+          <div>
+            <label class="field-label">Paper</label>
+            <select id="tp-paper"></select>
+          </div>
+          <div>
+            <label class="field-label">Module / Unit</label>
+            <select id="tp-module" required></select>
+          </div>
+          <div id="tp-single-wrap" style="display:none;">
+            <label class="field-label">Topic Name</label>
+            <input id="tp-name-single" type="text" placeholder="e.g., Max Weber: Bureaucracy" />
+          </div>
+          <div id="tp-bulk-wrap">
+            <label class="field-label">Topic Name(s) — One per line for Bulk Add</label>
+            <textarea id="tp-name-bulk" rows="4" placeholder="Enter one topic per line..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-action="close-modal" data-modal="topic-modal">Cancel</button>
+          <button type="submit" id="tp-save-btn" class="btn btn-primary">Save Topic</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD / EDIT MODULE ==================== -->
+  <div id="module-modal" class="modal-backdrop">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <div id="module-modal-title" class="modal-title">Add Module / Unit</div>
+        <button type="button" class="icon-btn" data-action="close-modal" data-modal="module-modal">✕</button>
+      </div>
+      <form id="module-form" style="display:flex;flex-direction:column;overflow:hidden;">
+        <div class="modal-body">
+          <input type="hidden" id="md-id" />
+          <div>
+            <label class="field-label">Paper</label>
+            <select id="md-paper"></select>
+          </div>
+          <div>
+            <label class="field-label">Module / Unit Title</label>
+            <input id="md-title" type="text" placeholder="e.g., Unit 11: Contemporary Issues" required />
+          </div>
+          <div id="md-topics-wrap">
+            <label class="field-label">Initial Topics (Optional — one per line)</label>
+            <textarea id="md-topics" rows="4" placeholder="Topic 1&#10;Topic 2"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-action="close-modal" data-modal="module-modal">Cancel</button>
+          <button type="submit" id="md-save-btn" class="btn btn-primary">Save Module</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD / EDIT MISTAKE ==================== -->
+  <div id="mistake-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <div id="mistake-modal-title" class="modal-title">Add Mistake / Value-Add</div>
+        <button type="button" class="icon-btn" data-action="close-modal" data-modal="mistake-modal">✕</button>
+      </div>
+      <form id="mistake-form" style="display:flex;flex-direction:column;overflow:hidden;">
+        <div class="modal-body">
+          <input type="hidden" id="m-id" />
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label">Paper</label>
+              <select id="m-paper"></select>
+            </div>
+            <div>
+              <label class="field-label">Date</label>
+              <input id="m-date" type="date" required />
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label">Root Cause</label>
+              <select id="m-cause"></select>
+            </div>
+            <div>
+              <label class="field-label">Status</label>
+              <select id="m-status">
+                <option value="Needs Revision">Needs Revision</option>
+                <option value="Revised">Revised</option>
+                <option value="Mastered">Mastered</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="field-label">Question / Concept / Missed Point</label>
+            <textarea id="m-question" rows="2" placeholder="What went wrong or what point was missed?" required></textarea>
+          </div>
+          <div>
+            <label class="field-label">Correct Fact / Thinker / Value-Add Note</label>
+            <textarea id="m-fact" rows="3" placeholder="Exact fact, sociologist quote, Supreme Court case, data, or diagram..." required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-action="close-modal" data-modal="mistake-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: SYNC & BACKUP ==================== -->
+  <div id="data-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">Google Sheets Sync &amp; Backup</div>
+        <button type="button" class="icon-btn" data-action="close-modal" data-modal="data-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="sync-code-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span class="card-title" style="font-size:13.5px;">Google Sheets Cloud Sync</span>
+            <span id="modal-sync-badge" class="badge badge-warning">Local Only</span>
+          </div>
+
+          <div id="modal-sync-error" style="display:none;background:var(--danger-soft);color:var(--danger-text);border:1px solid rgba(244,63,94,0.3);border-radius:var(--radius-sm);padding:8px 10px;font-size:12px;"></div>
+
+          <div id="modal-sync-active" style="display:none;flex-direction:column;gap:8px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 10px;">
+              <div style="min-width:0;">
+                <div style="font-size:11px;color:var(--text-muted);">Sync Code</div>
+                <strong id="modal-active-code" style="font-size:14.5px;letter-spacing:0.04em;color:var(--primary);"></strong>
+                <div id="modal-last-synced" style="font-size:11px;color:var(--text-muted);margin-top:2px;">Not synced yet</div>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" data-action="disconnect-sheet">Disconnect</button>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <button type="button" class="btn btn-primary btn-sm" data-action="push-sheet">Push Now</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-action="pull-sheet">Pull Now</button>
+            </div>
+            <button type="button" class="btn btn-success-soft btn-sm" style="width:100%;" data-action="copy-quick-link">Copy Quick-Connect Link (1-Click Incognito / Mobile)</button>
+          </div>
+
+          <div id="modal-sync-form" style="display:flex;flex-direction:column;gap:8px;">
+            <p style="font-size:12px;color:var(--text-muted);">
+              Create a new Google Sheet, paste <code>Code.gs</code> below into Extensions → Apps Script, deploy as Web App (Execute as: <strong>Me</strong>, Access: <strong>Anyone</strong>), and enter the <code>/exec</code> URL here.
+            </p>
+            <input id="modal-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" />
+            <input id="modal-sync-input" type="text" placeholder="Sync Code (e.g. ankit-cse-26)" autocomplete="off" />
+            <div class="sync-btn-row">
+              <button type="button" class="btn btn-secondary btn-sm" data-action="gen-code" data-target="modal-sync-input">Generate Code</button>
+              <button type="button" class="btn btn-primary btn-sm" data-action="connect-sheet" data-url-input="modal-url-input" data-code-input="modal-sync-input">Connect &amp; Sync</button>
+            </div>
+          </div>
+
+          <details class="code-details">
+            <summary>
+              <span>Get Google Apps Script (Code.gs)</span>
+              <button type="button" class="btn btn-primary btn-xs" data-action="copy-gas-code">Copy Code.gs</button>
+            </summary>
+            <pre id="gas-code-preview"></pre>
+          </details>
+        </div>
+
+        <div class="sync-code-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span class="card-title" style="font-size:13.5px;">Copy / Paste Text Backup</span>
+            <button type="button" class="btn btn-primary btn-sm" data-action="copy-backup">Copy Backup Text</button>
+          </div>
+          <textarea id="backup-text-area" rows="3" placeholder="Tap Copy Backup Text or paste saved JSON here..."></textarea>
+          <button type="button" class="btn btn-secondary btn-sm" style="width:100%;" data-action="restore-backup">Restore from Text</button>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button type="button" class="btn btn-secondary btn-sm" data-action="export-json">Download JSON</button>
+          <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+            Upload JSON
+            <input type="file" id="import-json-input" accept=".json" style="display:none;" />
+          </label>
+        </div>
+
+        <button type="button" class="btn btn-danger-soft btn-sm" style="width:100%;" data-action="clear-all">Reset All Data to Default Syllabus</button>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-action="close-modal" data-modal="data-modal">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CONFIRMATION ==================== -->
+  <div id="confirm-modal" class="modal-backdrop">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <div id="confirm-title" class="modal-title">Confirm Action</div>
+        <button type="button" class="icon-btn" data-action="close-modal" data-modal="confirm-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-msg" style="font-size:13.5px;color:var(--text-muted);"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-action="close-modal" data-modal="confirm-modal">Cancel</button>
+        <button type="button" id="confirm-ok-btn" class="btn btn-danger" data-action="confirm-ok">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ==================== 1. DEDICATED STORAGE KEYS (ZERO COLLISION) ==================== */
+      const LS_DATA_KEY = "upsc_cse_master_v1_data";
+      const LS_URL_KEY  = "upsc_cse_master_v1_url";
+      const LS_CODE_KEY = "upsc_cse_master_v1_code";
+
+      const ROOT_CAUSES = [
+        "Conceptual Gap",
+        "Factual / Source Miss",
+        "Silly / Reading Error",
+        "Elimination / Guessing",
+        "Time / Paper Completion",
+        "Answer Structure / Intro-Body-Conc",
+        "Missing Thinker / Data / Case Study",
+        "Map / Diagram Error"
+      ];
+
+      const PAPERS = [
+        { id: "pre_gs1",    stage: "prelims",    mode: "prelims", name: "Prelims GS-I",          short: "Pre GS-I",  maxMarks: 200, pos: 2,   neg: 2/3,  badge: "badge-pre",   color: "#3b82f6" },
+        { id: "pre_csat",   stage: "prelims",    mode: "prelims", name: "Prelims CSAT (GS-II)",  short: "CSAT",      maxMarks: 200, pos: 2.5, neg: 2.5/3, badge: "badge-pre",  color: "#60a5fa" },
+        { id: "mains_essay",stage: "mains",      mode: "mains",   name: "Essay (Paper I)",       short: "Essay",     maxMarks: 250, badge: "badge-mains", color: "#8b5cf6" },
+        { id: "mains_gs1",  stage: "mains",      mode: "mains",   name: "Mains GS-I",            short: "GS-I",      maxMarks: 250, badge: "badge-mains", color: "#8b5cf6" },
+        { id: "mains_gs2",  stage: "mains",      mode: "mains",   name: "Mains GS-II",           short: "GS-II",     maxMarks: 250, badge: "badge-mains", color: "#7c3aed" },
+        { id: "mains_gs3",  stage: "mains",      mode: "mains",   name: "Mains GS-III",          short: "GS-III",    maxMarks: 250, badge: "badge-mains", color: "#6d28d9" },
+        { id: "mains_gs4",  stage: "mains",      mode: "mains",   name: "Mains GS-IV (Ethics)",  short: "GS-IV",     maxMarks: 250, badge: "badge-mains", color: "#a78bfa" },
+        { id: "soc_p1",     stage: "sociology",  mode: "mains",   name: "Sociology Paper I",     short: "Soc P-I",   maxMarks: 250, badge: "badge-soc",   color: "#10b981" },
+        { id: "soc_p2",     stage: "sociology",  mode: "mains",   name: "Sociology Paper II",    short: "Soc P-II",  maxMarks: 250, badge: "badge-soc",   color: "#059669" },
+        { id: "qual_lang",  stage: "qualifying", mode: "mains",   name: "Qualifying Papers",     short: "Qualifying",maxMarks: 300, badge: "badge-qual",  color: "#f59e0b" }
+      ];
+
+      const PAPER_MAP = {};
+      PAPERS.forEach(function (p) { PAPER_MAP[p.id] = p; });
+
+      const PRELIMS_PRESETS = [
+        { id: "gs1_full",   label: "GS-I Full (100 Qs, +2/-0.67)",     qs: 100, pos: 2,   neg: 2/3 },
+        { id: "gs1_sec",    label: "GS-I Sectional (50 Qs)",           qs: 50,  pos: 2,   neg: 2/3 },
+        { id: "daily_30",   label: "Daily Topic Drill (30 Qs)",        qs: 30,  pos: 2,   neg: 2/3 },
+        { id: "csat_full",  label: "CSAT Full (80 Qs, +2.5/-0.83)",    qs: 80,  pos: 2.5, neg: 2.5/3 },
+        { id: "csat_sec",   label: "CSAT Sectional (40 Qs)",           qs: 40,  pos: 2.5, neg: 2.5/3 },
+        { id: "pre_custom", label: "Custom Objective Test",            qs: 50,  pos: 2,   neg: 2/3 }
+      ];
+
+      const MAINS_PRESETS = [
+        { id: "m_full",   label: "Full Length (250 Marks, 20 Qs)",  max: 250, qs: 20, time: 180 },
+        { id: "m_sec",    label: "Sectional (125 Marks, 10 Qs)",    max: 125, qs: 10, time: 90 },
+        { id: "m_mini",   label: "Mini Test (100 Marks, 8 Qs)",     max: 100, qs: 8,  time: 75 },
+        { id: "m_daily",  label: "Daily Answer Writing (50M, 4Q)",  max: 50,  qs: 4,  time: 35 },
+        { id: "m_essay",  label: "Essay Paper (250 Marks, 2 Essays)",max: 250,qs: 2,  time: 180 },
+        { id: "m_qual",   label: "Qualifying Paper (300 Marks)",    max: 300, qs: 6,  time: 180 },
+        { id: "m_custom", label: "Custom Descriptive Test",         max: 100, qs: 8,  time: 60 }
+      ];
+
+      /* ==================== 2. COMPLETE UPSC CSE SYLLABUS ==================== */
+      function createBaseSyllabus() {
+        const raw = [
+          // PRELIMS GS-I
+          { id: "pre_gs1_hist", paperId: "pre_gs1", title: "History & Art/Culture", topics: [
+            "Ancient India (IVC, Vedic, Mauryas, Guptas, Sangam)",
+            "Medieval India (Delhi Sultanate, Vijayanagara, Mughals, Bhakti-Sufi)",
+            "Indian Art & Culture (Architecture, Painting, Dance, Music, Literature)",
+            "Modern India & Freedom Struggle (1757–1947, Acts, Movements, Personalities)"
+          ]},
+          { id: "pre_gs1_geo", paperId: "pre_gs1", title: "Indian & World Geography", topics: [
+            "Physical Geography (Geomorphology, Climatology, Oceanography)",
+            "Indian Geography (Physiography, Drainage, Monsoon, Soils, Vegetation)",
+            "World Mapping & Places in News (Rivers, Straits, Mountains, Resources)"
+          ]},
+          { id: "pre_gs1_pol", paperId: "pre_gs1", title: "Indian Polity & Governance", topics: [
+            "Constitution Basics, Preamble, FR, DPSP, Fundamental Duties & Amendments",
+            "Union & State Executive, Parliament, State Legislature & Judiciary",
+            "Constitutional, Statutory & Quasi-Judicial Bodies, Local Self-Government",
+            "Rights Issues, Public Policy & Important Supreme Court Judgments"
+          ]},
+          { id: "pre_gs1_eco", paperId: "pre_gs1", title: "Economy & Social Development", topics: [
+            "Macroeconomics, National Income, Fiscal Policy & Union Budget",
+            "Monetary Policy, RBI, Banking, Inflation & Financial Markets",
+            "External Sector, BoP, WTO, IMF & International Economic Institutions",
+            "Inclusive Growth, Poverty, Demographics, Sectors & Government Schemes"
+          ]},
+          { id: "pre_gs1_env", paperId: "pre_gs1", title: "Environment & Ecology", topics: [
+            "Ecology Fundamentals, Ecosystems, Biogeochemical Cycles & Biodiversity",
+            "Protected Areas (National Parks, Tiger Reserves, Ramsar Sites, Biosphere)",
+            "Environmental Legislation (WPA, EPA, FCA, Biodiversity Act) & Bodies",
+            "Climate Change, UNFCCC, CBD, International Conventions & Pollution"
+          ]},
+          { id: "pre_gs1_st", paperId: "pre_gs1", title: "Science & Technology", topics: [
+            "Space Technology (ISRO Missions, Orbits, Launch Vehicles)",
+            "Biotechnology, Genetics, Stem Cells & Public Health/Diseases",
+            "IT, AI, Quantum Computing, 5G/6G, Cybersecurity & Defence Tech"
+          ]},
+          { id: "pre_gs1_ca", paperId: "pre_gs1", title: "Current Affairs & International Relations", topics: [
+            "National Events, Bills, Committees, Indices & Reports",
+            "International Groupings (UN, G20, BRICS, SCO, QUAD, ASEAN) & Treaties"
+          ]},
+
+          // PRELIMS CSAT
+          { id: "pre_csat_rc", paperId: "pre_csat", title: "Reading Comprehension", topics: [
+            "Inference, Assumption, Corollary & Main Idea Passages",
+            "Tone, Logical Implication & Critical Reasoning Passages"
+          ]},
+          { id: "pre_csat_lr", paperId: "pre_csat", title: "Logical Reasoning & Analytical Ability", topics: [
+            "Syllogisms, Seating Arrangement, Blood Relations & Coding-Decoding",
+            "Clocks, Calendars, Directions, Ranking & Statement-Conclusion"
+          ]},
+          { id: "pre_csat_qa", paperId: "pre_csat", title: "Quantitative Aptitude / Basic Numeracy", topics: [
+            "Number System, Divisibility, LCM/HCF & Remainder Theorem",
+            "Percentages, Profit-Loss, Ratio, Averages & Mixtures",
+            "Time-Speed-Distance, Time-Work, Permutation-Combination & Probability"
+          ]},
+          { id: "pre_csat_di", paperId: "pre_csat", title: "Data Interpretation & Sufficiency", topics: [
+            "Tables, Bar/Pie/Line Charts & Data Sufficiency Problems"
+          ]},
+
+          // MAINS ESSAY
+          { id: "m_essay_1", paperId: "mains_essay", title: "Essay Themes & Value-Add Bank", topics: [
+            "Philosophical & Abstract Essays (Brainstorming & PESTLE Structure)",
+            "Society, Women Empowerment, Education, Health & Culture",
+            "Governance, Polity, Democracy, Federalism & Ethics",
+            "Economy, Science & Tech, AI, Environment & International Relations",
+            "Quotes, Anecdotes, Biographies, Case Studies & Reports Bank"
+          ]},
+
+          // MAINS GS-I
+          { id: "m_gs1_art", paperId: "mains_gs1", title: "Indian Heritage & Culture", topics: [
+            "Salient Aspects of Art Forms, Literature & Architecture (Ancient to Modern)"
+          ]},
+          { id: "m_gs1_mod", paperId: "mains_gs1", title: "Modern Indian History & Post-Independence", topics: [
+            "Modern Indian History (Mid-18th Century to Present): Events, Personalities, Issues",
+            "Freedom Struggle: Various Stages & Contributions from Different Parts of India",
+            "Post-Independence Consolidation & Reorganization within the Country"
+          ]},
+          { id: "m_gs1_wh", paperId: "mains_gs1", title: "World History", topics: [
+            "Industrial Revolution, World Wars, Redrawal of National Boundaries",
+            "Colonization, Decolonization & Political Philosophies (Communism, Capitalism, Socialism)"
+          ]},
+          { id: "m_gs1_soc", paperId: "mains_gs1", title: "Indian Society", topics: [
+            "Salient Features of Indian Society & Diversity of India",
+            "Role of Women & Women's Organizations, Population & Associated Issues",
+            "Poverty & Developmental Issues, Urbanization: Problems & Remedies",
+            "Effects of Globalization on Indian Society",
+            "Social Empowerment, Communalism, Regionalism & Secularism"
+          ]},
+          { id: "m_gs1_geo", paperId: "mains_gs1", title: "Geography (GS-I)", topics: [
+            "Salient Features of World's Physical Geography",
+            "Distribution of Key Natural Resources & Location of Primary/Secondary/Tertiary Industries",
+            "Important Geophysical Phenomena (Earthquakes, Tsunami, Volcanoes, Cyclones) & Critical Geographical Features"
+          ]},
+
+          // MAINS GS-II
+          { id: "m_gs2_pol", paperId: "mains_gs2", title: "Indian Constitution & Polity", topics: [
+            "Historical Underpinnings, Evolution, Features, Amendments & Basic Structure",
+            "Functions & Responsibilities of Union and States, Federalism & Devolution",
+            "Separation of Powers, Dispute Redressal & Comparison of Constitutions",
+            "Parliament & State Legislatures, Executive, Judiciary & Representation of People's Act",
+            "Constitutional, Statutory, Regulatory & Quasi-Judicial Bodies"
+          ]},
+          { id: "m_gs2_gov", paperId: "mains_gs2", title: "Governance & E-Governance", topics: [
+            "Government Policies, Interventions & Development Processes",
+            "Role of NGOs, SHGs, Pressure Groups, Donors & Charities",
+            "Transparency, Accountability, E-Governance, Citizen Charters & Role of Civil Services"
+          ]},
+          { id: "m_gs2_sj", paperId: "mains_gs2", title: "Social Justice & Welfare", topics: [
+            "Welfare Schemes for Vulnerable Sections (SC/ST/OBC, Women, Children, Elderly, PwD)",
+            "Issues Relating to Health, Education & Human Resources",
+            "Issues Relating to Poverty and Hunger"
+          ]},
+          { id: "m_gs2_ir", paperId: "mains_gs2", title: "International Relations", topics: [
+            "India and its Neighborhood Relations",
+            "Bilateral, Regional & Global Groupings and Agreements Involving India",
+            "Effect of Policies & Politics of Developed/Developing Countries & Indian Diaspora",
+            "Important International Institutions, Agencies & Fora (UN, WTO, IMF, WB)"
+          ]},
+
+          // MAINS GS-III
+          { id: "m_gs3_eco", paperId: "mains_gs3", title: "Indian Economy & Agriculture", topics: [
+            "Indian Economy: Planning, Mobilization of Resources, Growth, Development & Employment",
+            "Inclusive Growth & Government Budgeting",
+            "Major Crops, Cropping Patterns, Irrigation, Agricultural Marketing & E-Technology",
+            "Direct & Indirect Farm Subsidies, MSP, PDS, Buffer Stocks & Food Security",
+            "Food Processing & Related Industries, Land Reforms, Liberalization & Infrastructure/Investment Models"
+          ]},
+          { id: "m_gs3_st", paperId: "mains_gs3", title: "Science & Technology (GS-III)", topics: [
+            "Developments & Applications in Everyday Life; Achievements of Indians in S&T",
+            "Awareness in IT, Space, Computers, Robotics, Nano-tech, Bio-tech & IPR"
+          ]},
+          { id: "m_gs3_env", paperId: "mains_gs3", title: "Environment, Biodiversity & Disaster Management", topics: [
+            "Conservation, Environmental Pollution & Degradation, Environmental Impact Assessment (EIA)",
+            "Disaster and Disaster Management (NDMA, Sendai Framework, Urban Floods, Landslides)"
+          ]},
+          { id: "m_gs3_sec", paperId: "mains_gs3", title: "Internal Security", topics: [
+            "Linkages Between Development & Spread of Extremism (LWE, Insurgency)",
+            "Role of External State & Non-State Actors in Internal Security Challenges",
+            "Cyber Security, Money-Laundering & Prevention, Border Area Security & Organized Crime",
+            "Various Security Forces & Agencies and Their Mandate"
+          ]},
+
+          // MAINS GS-IV (ETHICS)
+          { id: "m_gs4_th", paperId: "mains_gs4", title: "Ethics Theory & Foundational Values", topics: [
+            "Ethics & Human Interface: Essence, Determinants, Consequences & Human Values",
+            "Attitude: Content, Structure, Function, Moral & Political Attitudes, Social Influence",
+            "Aptitude & Foundational Values for Civil Service (Integrity, Impartiality, Empathy, Compassion)",
+            "Emotional Intelligence: Concepts & Utility in Administration and Governance",
+            "Contributions of Moral Thinkers & Philosophers from India and World"
+          ]},
+          { id: "m_gs4_gov", paperId: "mains_gs4", title: "Public Administration Ethics, Probity & Case Studies", topics: [
+            "Public/Civil Service Values & Ethics in Public Administration; Ethical Dilemmas",
+            "Probity in Governance: RTI, Codes of Ethics/Conduct, Citizen's Charters, Work Culture & Corruption",
+            "Case Studies Practice (Administrative Dilemmas, Stakeholder & Ethical Framework)"
+          ]},
+
+          // SOCIOLOGY OPTIONAL PAPER I (ALL 10 OFFICIAL UPSC UNITS)
+          { id: "soc1_u1", paperId: "soc_p1", title: "Unit 1: Sociology — The Discipline", topics: [
+            "Modernity and Social Changes in Europe and Emergence of Sociology",
+            "Scope of the Subject and Comparison with Other Social Sciences",
+            "Sociology and Common Sense"
+          ]},
+          { id: "soc1_u2", paperId: "soc_p1", title: "Unit 2: Sociology as Science", topics: [
+            "Science, Scientific Method and Critique",
+            "Major Theoretical Strands of Research Methodology",
+            "Positivism and its Critique",
+            "Fact, Value and Objectivity",
+            "Non-Positivist Methodologies"
+          ]},
+          { id: "soc1_u3", paperId: "soc_p1", title: "Unit 3: Research Methods and Analysis", topics: [
+            "Qualitative and Quantitative Methods",
+            "Techniques of Data Collection",
+            "Variables, Sampling, Hypothesis, Reliability and Validity"
+          ]},
+          { id: "soc1_u4", paperId: "soc_p1", title: "Unit 4: Sociological Thinkers", topics: [
+            "Karl Marx: Historical Materialism, Mode of Production, Alienation, Class Struggle",
+            "Emile Durkheim: Division of Labour, Social Fact, Suicide, Religion and Society",
+            "Max Weber: Social Action, Ideal Types, Authority, Bureaucracy, Protestant Ethic & Capitalism",
+            "Talcott Parsons: Social System, Pattern Variables",
+            "Robert K. Merton: Latent & Manifest Functions, Conformity & Deviance, Reference Groups",
+            "G. H. Mead: Self and Identity"
+          ]},
+          { id: "soc1_u5", paperId: "soc_p1", title: "Unit 5: Stratification and Mobility", topics: [
+            "Concepts: Equality, Inequality, Hierarchy, Exclusion, Poverty and Deprivation",
+            "Theories of Social Stratification: Structural Functionalist, Marxist, Weberian",
+            "Dimensions: Social Stratification of Class, Status Groups, Gender, Ethnicity and Race",
+            "Social Mobility: Open & Closed Systems, Types, Sources and Causes of Mobility"
+          ]},
+          { id: "soc1_u6", paperId: "soc_p1", title: "Unit 6: Works and Economic Life", topics: [
+            "Social Organization of Work in Different Types of Society (Slave, Feudal, Industrial Capitalist)",
+            "Formal and Informal Organization of Work",
+            "Labour and Society"
+          ]},
+          { id: "soc1_u7", paperId: "soc_p1", title: "Unit 7: Politics and Society", topics: [
+            "Sociological Theories of Power",
+            "Power Elite, Bureaucracy, Pressure Groups and Political Parties",
+            "Nation, State, Citizenship, Democracy, Civil Society, Ideology",
+            "Protest, Agitation, Social Movements, Collective Action, Revolution"
+          ]},
+          { id: "soc1_u8", paperId: "soc_p1", title: "Unit 8: Religion and Society", topics: [
+            "Sociological Theories of Religion",
+            "Types of Religious Practices: Animism, Monism, Pluralism, Sects, Cults",
+            "Religion in Modern Society: Religion & Science, Secularization, Religious Revivalism, Fundamentalism"
+          ]},
+          { id: "soc1_u9", paperId: "soc_p1", title: "Unit 9: Systems of Kinship", topics: [
+            "Family, Household, Marriage",
+            "Types and Forms of Family; Lineage and Descent",
+            "Patriarchy and Sexual Division of Labour; Contemporary Trends"
+          ]},
+          { id: "soc1_u10", paperId: "soc_p1", title: "Unit 10: Social Change in Modern Society", topics: [
+            "Sociological Theories of Social Change",
+            "Development and Dependency",
+            "Agents of Social Change",
+            "Education and Social Change",
+            "Science, Technology and Social Change"
+          ]},
+
+          // SOCIOLOGY OPTIONAL PAPER II (ALL 3 SECTIONS & 15 OFFICIAL UPSC HEADS)
+          { id: "soc2_a", paperId: "soc_p2", title: "Section A: Introducing Indian Society", topics: [
+            "A(i) Perspectives on Indian Society: Indology (G.S. Ghurye), Structural Functionalism (M.N. Srinivas), Marxist Sociology (A.R. Desai)",
+            "A(ii) Impact of Colonial Rule on Indian Society: Social Background of Indian Nationalism, Modernization of Indian Tradition, Protests & Movements, Social Reforms"
+          ]},
+          { id: "soc2_b", paperId: "soc_p2", title: "Section B: Social Structure", topics: [
+            "B(i) Rural and Agrarian Social Structure: Idea of Indian Village & Village Studies, Agrarian Social Structure & Land Tenure Systems",
+            "B(ii) Caste System: Perspectives (Ghurye, Srinivas, Dumont, Beteille), Features of Caste, Untouchability — Forms & Perspectives",
+            "B(iii) Tribal Communities in India: Definitional Problems, Geographical Spread, Colonial Policies & Tribes, Integration & Autonomy",
+            "B(iv) Social Classes in India: Agrarian Class Structure, Industrial Class Structure, Middle Classes in India",
+            "B(v) Systems of Kinship in India: Lineage & Descent, Types of Kinship Systems, Family & Marriage, Household Dimensions, Patriarchy & Sexual Division of Labour",
+            "B(vi) Religion and Society: Religious Communities in India, Problems of Religious Minorities"
+          ]},
+          { id: "soc2_c", paperId: "soc_p2", title: "Section C: Social Change in India", topics: [
+            "C(i) Visions of Social Change in India: Idea of Development Planning & Mixed Economy, Constitution, Law & Social Change, Education & Social Change",
+            "C(ii) Rural and Agrarian Transformation: Rural Development, Community Development, Cooperatives, Poverty Alleviation, Green Revolution, Mode of Production, Rural Labour & Bondage",
+            "C(iii) Industrialization and Urbanisation: Evolution of Modern Industry, Growth of Urban Settlements, Working Class, Informal Sector, Child Labour, Slums & Deprivation",
+            "C(iv) Politics and Society: Nation, Democracy & Citizenship, Political Parties, Pressure Groups, Social & Political Elite, Regionalism & Decentralization, Secularization",
+            "C(v) Social Movements in Modern India: Peasants & Farmers, Women's Movement, Backward Classes & Dalit Movement, Environmental Movements, Ethnicity & Identity Movements",
+            "C(vi) Population Dynamics: Population Size, Growth, Composition & Distribution, Components of Growth, Population Policy & Family Planning, Ageing, Sex Ratios, Infant & Maternal Mortality",
+            "C(vii) Challenges of Social Transformation: Crisis of Development (Displacement, Sustainability), Poverty, Deprivation & Inequalities, Violence Against Women, Caste Conflicts, Ethnic & Communal Conflicts, Illiteracy & Educational Disparities"
+          ]},
+
+          // QUALIFYING PAPERS
+          { id: "qual_ind", paperId: "qual_lang", title: "Compulsory Indian Language (300 Marks, 25% Qualifying)", topics: [
+            "Essay Writing & Reading Comprehension",
+            "Precis Writing, Translation (English ↔ Indian Language) & Grammar/Usage"
+          ]},
+          { id: "qual_eng", paperId: "qual_lang", title: "Compulsory English (300 Marks, 25% Qualifying)", topics: [
+            "Essay Writing & Reading Comprehension",
+            "Precis Writing & Grammar / Vocabulary Usage"
+          ]}
+        ];
+
+        return raw.map(function (m) {
+          return {
+            id: m.id,
+            paperId: m.paperId,
+            title: m.title,
+            topics: m.topics.map(function (name, idx) {
+              return {
+                id: m.id + "_t" + (idx + 1),
+                name: name,
+                r1: false, r2: false, r3: false, notes: false, pyqs: false, prac: false
+              };
+            })
+          };
+        });
+      }
+
+      /* ==================== 3. MATCHING GOOGLE APPS SCRIPT (Code.gs) ==================== */
+      const GAS_CODE_TEXT = `// UPSC CSE Complete Tracker (Prelims + Mains + Sociology) — Google Apps Script Backend
+// Deploy as Web App: Execute as "Me", Who has access "Anyone"
+
+function doGet(e) {
+  try {
+    var code = (e && e.parameter && e.parameter.code) ? String(e.parameter.code).trim().toLowerCase() : "";
+    if (!code) {
+      return jsonOut({ ok: true, message: "UPSC CSE Master Tracker Sync API is active." });
+    }
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = getOrCreateSheet(ss, "Sync_Data", ["SyncCode", "UpdatedAt", "ChunkIndex", "PayloadChunk"]);
+    var rows = sheet.getDataRange().getValues();
+    var chunks = [];
+    var updatedAt = 0;
+    for (var i = 1; i < rows.length; i++) {
+      if (String(rows[i][0]).trim().toLowerCase() === code) {
+        updatedAt = Number(rows[i][1]) || updatedAt;
+        chunks.push({ idx: Number(rows[i][2]) || 0, text: String(rows[i][3] || "") });
+      }
+    }
+    if (!chunks.length) {
+      return jsonOut({ ok: true, found: false });
+    }
+    chunks.sort(function(a, b) { return a.idx - b.idx; });
+    var fullJson = chunks.map(function(c) { return c.text; }).join("");
+    return jsonOut({ ok: true, found: true, updatedAt: updatedAt, data: JSON.parse(fullJson) });
+  } catch (err) {
+    return jsonOut({ ok: false, error: err.message });
+  }
+}
+
+function doPost(e) {
+  try {
+    var body = JSON.parse(e.postData.contents);
+    if (!body || body.action !== "save" || !body.code || !body.payload) {
+      return jsonOut({ ok: false, error: "Invalid save payload." });
+    }
+    var code = String(body.code).trim().toLowerCase();
+    var updatedAt = Number(body.updatedAt) || Date.now();
+    var payload = body.payload;
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+
+    // 1. Save chunked master JSON in Sync_Data (45,000 chars per cell to stay under 50k limit)
+    var syncSheet = getOrCreateSheet(ss, "Sync_Data", ["SyncCode", "UpdatedAt", "ChunkIndex", "PayloadChunk"]);
+    var rows = syncSheet.getDataRange().getValues();
+    for (var i = rows.length - 1; i >= 1; i--) {
+      if (String(rows[i][0]).trim().toLowerCase() === code) {
+        syncSheet.deleteRow(i + 1);
+      }
+    }
+    var serialized = JSON.stringify(payload);
+    var chunkSize = 45000;
+    var chunkIdx = 0;
+    for (var pos = 0; pos < serialized.length; pos += chunkSize) {
+      syncSheet.appendRow([code, updatedAt, chunkIdx++, serialized.slice(pos, pos + chunkSize)]);
+    }
+
+    // 2. Refresh Readable Summary Tabs
+    writeTable(ss, "Paper_Summary", ["Paper", "Stage", "Total Topics", "Started/Done", "Completion %", "PYQs Done", "Tests Logged", "Avg Score %"],
+      (payload.summary || []).map(function(s) {
+        return [s.paper, s.stage, s.totalTopics, s.doneTopics, s.completionPct, s.pyqsDone, s.testsCount, s.avgScorePct];
+      })
+    );
+
+    var preTests = (payload.tests || []).filter(function(t) { return t.mode === "prelims"; });
+    writeTable(ss, "Prelims_Tests_Log", ["Date", "Paper", "Preset", "Title", "Source", "Total Qs", "Correct", "Wrong", "Net Marks", "Max Marks", "Net %", "Accuracy %", "Status", "Notes"],
+      preTests.map(function(t) {
+        return [t.date, t.paperName || t.paperId, t.presetLabel || "", t.title, t.source || "", t.totalQs, t.correct, t.wrong, t.netMarks, t.maxMarks, t.scorePct, t.accuracyPct, t.reviewStatus, t.notes || ""];
+      })
+    );
+
+    var mainsTests = (payload.tests || []).filter(function(t) { return t.mode === "mains"; });
+    writeTable(ss, "Mains_Tests_Log", ["Date", "Paper", "Preset", "Title", "Source", "Marks Scored", "Max Marks", "Score %", "Qs Attempted", "Total Qs", "Time (mins)", "Status", "Notes"],
+      mainsTests.map(function(t) {
+        return [t.date, t.paperName || t.paperId, t.presetLabel || "", t.title, t.source || "", t.marksScored, t.maxMarks, t.scorePct, t.qsAttempted, t.totalQs, t.timeMins || "", t.reviewStatus, t.notes || ""];
+      })
+    );
+
+    writeTable(ss, "Mistake_Notebook", ["Date", "Paper", "Root Cause", "Status", "Missed Question / Concept", "Correct Fact / Value-Add"],
+      (payload.mistakes || []).map(function(m) {
+        return [m.date, m.paperName || m.paperId, m.cause, m.status, m.question, m.fact];
+      })
+    );
+
+    return jsonOut({ ok: true, updatedAt: updatedAt });
+  } catch (err) {
+    return jsonOut({ ok: false, error: err.message });
+  }
+}
+
+function getOrCreateSheet(ss, name, headers) {
+  var sh = ss.getSheetByName(name);
+  if (!sh) {
+    sh = ss.insertSheet(name);
+    sh.appendRow(headers);
+    sh.getRange(1, 1, 1, headers.length).setFontWeight("bold");
+  }
+  return sh;
+}
+
+function writeTable(ss, name, headers, rows) {
+  var sh = getOrCreateSheet(ss, name, headers);
+  sh.clearContents();
+  sh.appendRow(headers);
+  sh.getRange(1, 1, 1, headers.length).setFontWeight("bold");
+  if (rows.length) {
+    sh.getRange(2, 1, rows.length, headers.length).setValues(rows);
+  }
+}
+
+function jsonOut(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}`;
+
+      /* ==================== 4. APP STATE & PERSISTENCE ==================== */
+      function createBlankState(keepDark) {
+        return {
+          targets: { prelims: 55, mains: 45, sociology: 60 },
+          darkMode: keepDark !== undefined ? !!keepDark : true,
+          syllabus: createBaseSyllabus(),
+          tests: [],
+          mistakes: [],
+          updatedAt: Date.now()
+        };
+      }
+
+      let state = createBlankState(true);
+      let activeSheetUrl = "";
+      let activeSyncCode = "";
+      let lastSyncedAt = "";
+      let lastSyncError = "";
+      let syncDebounceTimer = null;
+      let hasPendingCloudSave = false;
+
+      let activeTab = "dashboard";
+      let activeStage = "all";
+      let activeSylPaper = "all";
+      let activeTestPaper = "all";
+      let collapsedModules = {};
+      let confirmCallback = null;
+      let toastTimer = null;
+
+      function safeGet(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+      function safeSet(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+      function safeDel(key) { try { localStorage.removeItem(key); } catch (e) {} }
+
+      function loadLocalState() {
+        const raw = safeGet(LS_DATA_KEY);
+        if (!raw) return createBlankState(true);
+        try {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.syllabus)) {
+            return {
+              targets: parsed.targets || { prelims: 55, mains: 45, sociology: 60 },
+              darkMode: parsed.darkMode !== undefined ? !!parsed.darkMode : true,
+              syllabus: parsed.syllabus,
+              tests: Array.isArray(parsed.tests) ? parsed.tests : [],
+              mistakes: Array.isArray(parsed.mistakes) ? parsed.mistakes : [],
+              updatedAt: parsed.updatedAt || 0
+            };
+          }
+        } catch (e) {}
+        return createBlankState(true);
+      }
+
+      function normalizeCode(raw) {
+        return String(raw || "").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
+      }
+
+      function isValidUrl(url) {
+        return typeof url === "string" && url.trim().indexOf("https://script.google.com/") === 0;
+      }
+
+      function isConnected() {
+        return isValidUrl(activeSheetUrl) && activeSyncCode.length >= 3;
+      }
+
+      function saveSyncCreds(url, code) {
+        activeSheetUrl = String(url || "").trim();
+        activeSyncCode = code || "";
+        if (activeSheetUrl) safeSet(LS_URL_KEY, activeSheetUrl); else safeDel(LS_URL_KEY);
+        if (activeSyncCode) safeSet(LS_CODE_KEY, activeSyncCode); else safeDel(LS_CODE_KEY);
+        updateSyncUI();
+      }
+
+      /* ==================== 5. METRICS & HELPERS ==================== */
+      function getTopicMastery(t) {
+        const revs = [t.r1, t.r2, t.r3].filter(Boolean).length;
+        const extras = [t.notes, t.pyqs, t.prac].filter(Boolean).length;
+        if (revs === 0 && extras === 0) return "Not Started";
+        if (t.r1 && t.r2 && t.pyqs && (t.r3 || t.prac)) return "Mastered";
+        if (revs >= 2 || (revs >= 1 && extras >= 2)) return "Revised";
+        return "In Progress";
+      }
+
+      function calcTestMetrics(t) {
+        if (t.mode === "prelims") {
+          const total = Number(t.totalQs) || 1;
+          const correct = Number(t.correct) || 0;
+          const wrong = Number(t.wrong) || 0;
+          const unatt = Math.max(0, total - correct - wrong);
+          const att = correct + wrong;
+          const pos = Number(t.posMark) || (t.paperId === "pre_csat" ? 2.5 : 2);
+          const neg = Number(t.negMark) || (pos / 3);
+          const maxMarks = total * pos;
+          const netMarks = (correct * pos) - (wrong * neg);
+          const scorePct = maxMarks > 0 ? (netMarks / maxMarks) * 100 : 0;
+          const accuracyPct = att > 0 ? (correct / att) * 100 : 0;
+          return { mode: "prelims", totalQs: total, correct: correct, wrong: wrong, unatt: unatt, att: att, netMarks: netMarks, maxMarks: maxMarks, scorePct: scorePct, accuracyPct: accuracyPct };
+        } else {
+          const scored = Number(t.marksScored) || 0;
+          const maxMarks = Number(t.maxMarks) || 250;
+          const scorePct = maxMarks > 0 ? (scored / maxMarks) * 100 : 0;
+          return { mode: "mains", marksScored: scored, maxMarks: maxMarks, scorePct: scorePct, qsAttempted: Number(t.qsAttempted) || 0, totalQs: Number(t.totalQs) || 20 };
+        }
+      }
+
+      function getTargetForPaper(paperId) {
+        const p = PAPER_MAP[paperId];
+        if (!p) return 50;
+        if (p.id === "pre_csat") return 33;
+        if (p.stage === "qualifying") return 25;
+        if (p.stage === "prelims") return state.targets.prelims || 55;
+        if (p.stage === "sociology") return state.targets.sociology || 60;
+        return state.targets.mains || 45;
+      }
+
+      function buildPaperSummary() {
+        return PAPERS.map(function (p) {
+          const mods = state.syllabus.filter(function (m) { return m.paperId === p.id; });
+          let totalTopics = 0, doneTopics = 0, pyqsDone = 0;
+          mods.forEach(function (m) {
+            (m.topics || []).forEach(function (t) {
+              totalTopics++;
+              if (getTopicMastery(t) !== "Not Started") doneTopics++;
+              if (t.pyqs) pyqsDone++;
+            });
+          });
+          const pTests = state.tests.filter(function (t) { return t.paperId === p.id; });
+          const avgScorePct = pTests.length
+            ? Number((pTests.reduce(function (a, t) { return a + calcTestMetrics(t).scorePct; }, 0) / pTests.length).toFixed(1))
+            : 0;
+          return {
+            paperId: p.id, paper: p.name, stage: p.stage,
+            totalTopics: totalTopics, doneTopics: doneTopics,
+            completionPct: totalTopics ? Math.round((doneTopics / totalTopics) * 100) : 0,
+            pyqsDone: pyqsDone, testsCount: pTests.length, avgScorePct: avgScorePct
+          };
+        });
+      }
+
+      function buildSyncPayload() {
+        const enrichedTests = state.tests.map(function (t) {
+          const m = calcTestMetrics(t);
+          const p = PAPER_MAP[t.paperId];
+          return Object.assign({}, t, {
+            paperName: p ? p.name : t.paperId,
+            netMarks: m.mode === "prelims" ? Number(m.netMarks.toFixed(2)) : "",
+            maxMarks: m.maxMarks,
+            scorePct: Number(m.scorePct.toFixed(1)),
+            accuracyPct: m.mode === "prelims" ? Number(m.accuracyPct.toFixed(1)) : ""
+          });
+        });
+        const enrichedMistakes = state.mistakes.map(function (m) {
+          const p = PAPER_MAP[m.paperId];
+          return Object.assign({}, m, { paperName: p ? p.name : m.paperId });
+        });
+        return {
+          targets: state.targets,
+          darkMode: state.darkMode,
+          syllabus: state.syllabus,
+          tests: enrichedTests,
+          mistakes: enrichedMistakes,
+          summary: buildPaperSummary(),
+          updatedAt: state.updatedAt || Date.now()
+        };
+      }
+
+      function esc(str) {
+        return String(str || "").replace(/[&<>"']/g, function (m) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[m];
+        });
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2600);
+      }
+
+      function copyText(text, msg) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast(msg);
+        } catch (e) {
+          showToast("Select and copy text manually.");
+        }
+      }
+
+      function openModal(id) { const el = document.getElementById(id); if (el) el.classList.add("open"); }
+      function closeModal(id) { const el = document.getElementById(id); if (el) el.classList.remove("open"); }
+      function openConfirm(title, msg, fn) {
+        document.getElementById("confirm-title").textContent = title;
+        document.getElementById("confirm-msg").textContent = msg;
+        confirmCallback = fn;
+        openModal("confirm-modal");
+      }
+
+      /* ==================== 6. GOOGLE SHEETS SYNC ==================== */
+      function setSyncPill(mode, label) {
+        const pill = document.getElementById("sync-pill");
+        const txt = document.getElementById("sync-text");
+        if (pill) pill.className = "sync-pill " + mode;
+        if (txt) txt.textContent = label;
+      }
+
+      function updateSyncUI(override) {
+        const banner = document.getElementById("sync-setup-banner");
+        const badge = document.getElementById("modal-sync-badge");
+        const activeBox = document.getElementById("modal-sync-active");
+        const formBox = document.getElementById("modal-sync-form");
+        const codeEl = document.getElementById("modal-active-code");
+        const lastEl = document.getElementById("modal-last-synced");
+        const errEl = document.getElementById("modal-sync-error");
+
+        if (errEl) {
+          errEl.style.display = lastSyncError ? "block" : "none";
+          errEl.textContent = lastSyncError ? ("Sync Error: " + lastSyncError) : "";
+        }
+
+        if (isConnected()) {
+          if (banner) banner.style.display = "none";
+          if (activeBox) activeBox.style.display = "flex";
+          if (formBox) formBox.style.display = "none";
+          if (codeEl) codeEl.textContent = activeSyncCode.toUpperCase();
+          if (lastEl) lastEl.textContent = lastSyncedAt ? ("Last synced: " + lastSyncedAt) : "Connected";
+
+          if (override === "saving") {
+            setSyncPill("saving", "Syncing...");
+            if (badge) { badge.className = "badge badge-info"; badge.textContent = "Syncing..."; }
+          } else if (override === "error" || lastSyncError) {
+            setSyncPill("error", "Sync Error");
+            if (badge) { badge.className = "badge badge-danger"; badge.textContent = "Sync Error"; }
+          } else {
+            setSyncPill("cloud", "Sheet Synced");
+            if (badge) { badge.className = "badge badge-success"; badge.textContent = "Sheet Synced"; }
+          }
+        } else {
+          if (banner) banner.style.display = "flex";
+          if (activeBox) activeBox.style.display = "none";
+          if (formBox) formBox.style.display = "flex";
+          if (badge) { badge.className = "badge badge-warning"; badge.textContent = "Local Only"; }
+          setSyncPill("local", "Local Only");
+        }
+      }
+
+      async function pushToSheet(silent) {
+        if (!isConnected()) return false;
+        lastSyncError = "";
+        hasPendingCloudSave = false;
+        updateSyncUI("saving");
+        try {
+          const payload = buildSyncPayload();
+          const res = await fetch(activeSheetUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            redirect: "follow",
+            body: JSON.stringify({ action: "save", code: activeSyncCode, updatedAt: payload.updatedAt, payload: payload })
+          });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const json = await res.json();
+          if (!json || json.ok !== true) throw new Error((json && json.error) || "Save rejected");
+          lastSyncedAt = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+          updateSyncUI("cloud");
+          if (!silent) showToast("Saved to Google Sheets!");
+          return true;
+        } catch (err) {
+          lastSyncError = (err && err.message) ? err.message : "Network error";
+          updateSyncUI("error");
+          if (!silent) showToast("Sync Error: " + lastSyncError);
+          return false;
+        }
+      }
+
+      async function pullFromSheet(silent) {
+        if (!isConnected()) return;
+        lastSyncError = "";
+        updateSyncUI("saving");
+        try {
+          const sep = activeSheetUrl.indexOf("?") >= 0 ? "&" : "?";
+          const res = await fetch(activeSheetUrl + sep + "code=" + encodeURIComponent(activeSyncCode) + "&_t=" + Date.now(), {
+            method: "GET", redirect: "follow"
+          });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const json = await res.json();
+          if (!json || json.ok !== true) throw new Error((json && json.error) || "Invalid response");
+          if (json.found && json.data && Array.isArray(json.data.syllabus)) {
+            state = {
+              targets: json.data.targets || { prelims: 55, mains: 45, sociology: 60 },
+              darkMode: json.data.darkMode !== undefined ? !!json.data.darkMode : state.darkMode,
+              syllabus: json.data.syllabus,
+              tests: Array.isArray(json.data.tests) ? json.data.tests : [],
+              mistakes: Array.isArray(json.data.mistakes) ? json.data.mistakes : [],
+              updatedAt: json.data.updatedAt || Date.now()
+            };
+            safeSet(LS_DATA_KEY, JSON.stringify(state));
+            applyTheme();
+            renderAll();
+            if (!silent) showToast("Pulled latest data from Google Sheets!");
+          } else if (!silent) {
+            await pushToSheet(true);
+            showToast("Connected & initialized Google Sheet!");
+          }
+          lastSyncedAt = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+          updateSyncUI("cloud");
+        } catch (err) {
+          lastSyncError = (err && err.message) ? err.message : "Pull failed";
+          updateSyncUI("error");
+          if (!silent) showToast("Sync Error: " + lastSyncError);
+        }
+      }
+
+      function saveState() {
+        state.updatedAt = Date.now();
+        safeSet(LS_DATA_KEY, JSON.stringify(state));
+        if (isConnected()) {
+          hasPendingCloudSave = true;
+          clearTimeout(syncDebounceTimer);
+          syncDebounceTimer = setTimeout(function () { pushToSheet(true); }, 700);
+        } else {
+          updateSyncUI();
+        }
+      }
+
+      /* ==================== 7. THEME & NAVIGATION ==================== */
+      function applyTheme() {
+        document.documentElement.classList.toggle("dark", !!state.darkMode);
+        const moon = document.getElementById("theme-icon-moon");
+        const sun = document.getElementById("theme-icon-sun");
+        if (moon) moon.style.display = state.darkMode ? "none" : "block";
+        if (sun) sun.style.display = state.darkMode ? "block" : "none";
+      }
+
+      function switchTab(tab) {
+        activeTab = tab;
+        ["dashboard", "syllabus", "tests", "review"].forEach(function (t) {
+          const sec = document.getElementById("view-" + t);
+          if (sec) sec.classList.toggle("active", t === tab);
+        });
+        document.querySelectorAll("[data-nav]").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-nav") === tab);
+        });
+        const titles = { dashboard: "Dashboard", syllabus: "Complete Syllabus", tests: "Test Series", review: "Mistake & Value-Add" };
+        document.getElementById("header-title").textContent = titles[tab] || "Dashboard";
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function setStage(stage) {
+        activeStage = stage;
+        activeSylPaper = "all";
+        activeTestPaper = "all";
+        document.querySelectorAll(".stage-pill").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-stage") === stage);
+        });
+        renderAll();
+      }
+
+      function getVisiblePapers() {
+        return activeStage === "all" ? PAPERS : PAPERS.filter(function (p) { return p.stage === activeStage; });
+      }
+
+      function renderAll() {
+        document.getElementById("tgt-pre").value = state.targets.prelims || 55;
+        document.getElementById("tgt-mains").value = state.targets.mains || 45;
+        document.getElementById("tgt-soc").value = state.targets.sociology || 60;
+
+        const pendingTests = state.tests.filter(function (t) { return t.reviewStatus !== "Reviewed"; }).length;
+        const unrevisedMistakes = state.mistakes.filter(function (m) { return m.status === "Needs Revision"; }).length;
+        const badgeCount = pendingTests + unrevisedMistakes;
+        ["sidebar-pending-badge", "mobile-pending-badge"].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) { el.textContent = badgeCount; el.style.display = badgeCount > 0 ? "inline-flex" : "none"; }
+        });
+
+        if (activeTab === "dashboard") renderDashboard();
+        if (activeTab === "syllabus") renderSyllabus();
+        if (activeTab === "tests") renderTests();
+        if (activeTab === "review") renderReview();
+      }
+
+      /* ==================== 8. DASHBOARD & SVG CHARTS ==================== */
+      function renderDashboard() {
+        const visPapers = getVisiblePapers();
+        const visIds = visPapers.map(function (p) { return p.id; });
+        const mods = state.syllabus.filter(function (m) { return visIds.indexOf(m.paperId) >= 0; });
+        const tests = state.tests.filter(function (t) { return visIds.indexOf(t.paperId) >= 0; });
+        const mistakes = state.mistakes.filter(function (m) { return visIds.indexOf(m.paperId) >= 0; });
+
+        let totT = 0, doneT = 0, pyqT = 0;
+        mods.forEach(function (m) {
+          (m.topics || []).forEach(function (t) {
+            totT++;
+            if (getTopicMastery(t) !== "Not Started") doneT++;
+            if (t.pyqs) pyqT++;
+          });
+        });
+
+        const sylPct = totT ? Math.round((doneT / totT) * 100) : 0;
+        const pyqPct = totT ? Math.round((pyqT / totT) * 100) : 0;
+        document.getElementById("kpi-syl-pct").textContent = sylPct + "%";
+        document.getElementById("kpi-syl-sub").textContent = doneT + " / " + totT + " topics";
+        document.getElementById("kpi-syl-bar").style.width = sylPct + "%";
+        document.getElementById("kpi-pyq-pct").textContent = pyqPct + "%";
+        document.getElementById("kpi-pyq-sub").textContent = pyqT + " / " + totT + " topics";
+        document.getElementById("kpi-pyq-bar").style.width = pyqPct + "%";
+
+        const preTests = tests.filter(function (t) { return t.mode === "prelims"; });
+        const mainsTests = tests.filter(function (t) { return t.mode === "mains"; });
+        const socTests = mainsTests.filter(function (t) { return t.paperId === "soc_p1" || t.paperId === "soc_p2"; });
+
+        if (preTests.length) {
+          const avgPre = preTests.reduce(function (s, t) { return s + calcTestMetrics(t).scorePct; }, 0) / preTests.length;
+          const avgAcc = preTests.reduce(function (s, t) { return s + calcTestMetrics(t).accuracyPct; }, 0) / preTests.length;
+          document.getElementById("kpi-pre-avg").textContent = avgPre.toFixed(1) + "%";
+          document.getElementById("kpi-pre-sub").textContent = "Acc: " + avgAcc.toFixed(1) + "%";
+        } else {
+          document.getElementById("kpi-pre-avg").textContent = "—";
+          document.getElementById("kpi-pre-sub").textContent = "No Prelims tests";
+        }
+
+        if (mainsTests.length) {
+          const avgM = mainsTests.reduce(function (s, t) { return s + calcTestMetrics(t).scorePct; }, 0) / mainsTests.length;
+          const avgS = socTests.length ? (socTests.reduce(function (s, t) { return s + calcTestMetrics(t).scorePct; }, 0) / socTests.length).toFixed(1) + "%" : "—";
+          document.getElementById("kpi-mains-avg").textContent = avgM.toFixed(1) + "%";
+          document.getElementById("kpi-mains-sub").textContent = "Sociology: " + avgS;
+        } else {
+          document.getElementById("kpi-mains-avg").textContent = "—";
+          document.getElementById("kpi-mains-sub").textContent = "No Mains tests";
+        }
+
+        document.getElementById("kpi-tests-count").textContent = tests.length;
+        document.getElementById("kpi-tests-sub").textContent = "Pre: " + preTests.length + " · Mains: " + mainsTests.length;
+
+        const pendTests = tests.filter(function (t) { return t.reviewStatus !== "Reviewed"; }).length;
+        const unrevM = mistakes.filter(function (m) { return m.status === "Needs Revision"; }).length;
+        document.getElementById("kpi-pending").textContent = pendTests;
+        document.getElementById("kpi-pending-sub").textContent = unrevM + " mistakes unrevised";
+
+        // Paper-wise Progress Grid grouped by Stage
+        const groups = [
+          { key: "prelims", label: "Prelims Stage (GS-I & CSAT)" },
+          { key: "mains", label: "Mains GS & Essay (1250 Marks)" },
+          { key: "sociology", label: "Sociology Optional (500 Marks)" },
+          { key: "qualifying", label: "Qualifying Papers (25% Min)" }
+        ];
+        const summaryMap = {};
+        buildPaperSummary().forEach(function (s) { summaryMap[s.paperId] = s; });
+
+        let gridHtml = "";
+        groups.forEach(function (g) {
+          if (activeStage !== "all" && activeStage !== g.key) return;
+          const gPapers = PAPERS.filter(function (p) { return p.stage === g.key; });
+          gridHtml += '<div class="stage-group-title">' + g.label + '</div><div class="paper-grid">';
+          gPapers.forEach(function (p) {
+            const s = summaryMap[p.id];
+            const avgStr = s.testsCount ? (s.avgScorePct.toFixed(1) + "%") : "—";
+            gridHtml += '<button type="button" class="paper-card" data-action="jump-paper" data-paper="' + p.id + '" data-stage="' + p.stage + '">' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;">' +
+              '<span class="badge ' + p.badge + '">' + esc(p.short) + "</span>" +
+              '<span style="font-size:12px;font-weight:800;">' + s.completionPct + "%</span></div>" +
+              '<div class="progress-track"><div class="progress-fill" style="width:' + s.completionPct + "%;background:" + p.color + ';"></div></div>' +
+              '<div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);width:100%;">' +
+              "<span>" + s.doneTopics + "/" + s.totalTopics + " · PYQ " + s.pyqsDone + "</span>" +
+              '<span>Avg: <strong style="color:var(--text);">' + avgStr + "</strong></span></div></button>";
+          });
+          gridHtml += "</div>";
+        });
+        document.getElementById("paper-progress-container").innerHTML = gridHtml;
+
+        renderTrendSVG(tests);
+        renderMistakesSVG(mistakes);
+      }
+
+      function renderTrendSVG(tests) {
+        const container = document.getElementById("chart-trend");
+        const list = tests.slice().sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
+        if (!list.length) {
+          container.innerHTML = '<div class="empty-state">Log a Prelims or Mains test to view your score trend.</div>';
+          return;
+        }
+        const W = 500, H = 185, padL = 32, padR = 14, padT = 14, padB = 26;
+        const plotW = W - padL - padR, plotH = H - padT - padB;
+        const xStep = list.length > 1 ? plotW / (list.length - 1) : 0;
+        function getX(i) { return list.length > 1 ? padL + i * xStep : padL + plotW / 2; }
+        function getY(v) { return padT + plotH - (Math.max(0, Math.min(100, v)) / 100) * plotH; }
+
+        let grid = "";
+        [0, 25, 50, 75, 100].forEach(function (v) {
+          const y = getY(v).toFixed(1);
+          grid += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="var(--border)" stroke-width="1"/>';
+          grid += '<text x="' + (padL - 5) + '" y="' + (Number(y) + 4) + '" text-anchor="end" font-size="10" fill="var(--text-muted)">' + v + "</text>";
+        });
+
+        const prePts = [], mainsPts = [];
+        let dots = "";
+        list.forEach(function (t, i) {
+          const m = calcTestMetrics(t);
+          const x = getX(i).toFixed(1), y = getY(m.scorePct).toFixed(1);
+          const color = t.mode === "prelims" ? "#3b82f6" : "#10b981";
+          if (t.mode === "prelims") prePts.push(x + "," + y); else mainsPts.push(x + "," + y);
+          dots += '<circle cx="' + x + '" cy="' + y + '" r="4.5" fill="' + color + '"><title>' + esc(t.title) + ": " + m.scorePct.toFixed(1) + "%</title></circle>";
+          if (list.length <= 7 || i % Math.ceil(list.length / 5) === 0 || i === list.length - 1) {
+            dots += '<text x="' + x + '" y="' + (H - 6) + '" text-anchor="middle" font-size="10" fill="var(--text-muted)">' + esc(String(t.date || "").slice(5)) + "</text>";
+          }
+        });
+
+        container.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" style="width:100%;height:auto;max-height:200px;">' +
+          grid +
+          (prePts.length > 1 ? '<polyline fill="none" stroke="#3b82f6" stroke-width="2.2" points="' + prePts.join(" ") + '"/>' : "") +
+          (mainsPts.length > 1 ? '<polyline fill="none" stroke="#10b981" stroke-width="2.2" points="' + mainsPts.join(" ") + '"/>' : "") +
+          dots + "</svg>";
+      }
+
+      function renderMistakesSVG(mistakes) {
+        const container = document.getElementById("chart-mistakes");
+        const colors = ["#6366f1", "#f59e0b", "#f43f5e", "#38bdf8", "#10b981", "#a78bfa", "#ec4899", "#14b8a6"];
+        const counts = ROOT_CAUSES.map(function (c, i) {
+          return { cause: c, color: colors[i % colors.length], count: mistakes.filter(function (m) { return m.cause === c; }).length };
+        }).filter(function (x) { return x.count > 0; });
+
+        const total = counts.reduce(function (s, x) { return s + x.count; }, 0);
+        if (!total) {
+          container.innerHTML = '<div class="empty-state">Log entries in the Mistake &amp; Value-Add tab to see root causes.</div>';
+          return;
+        }
+        const R = 50, C = 2 * Math.PI * R;
+        let offset = 0;
+        const slices = counts.map(function (x) {
+          const dash = (x.count / total) * C;
+          const el = '<circle cx="68" cy="68" r="' + R + '" fill="none" stroke="' + x.color + '" stroke-width="18" stroke-dasharray="' + dash.toFixed(2) + " " + (C - dash).toFixed(2) + '" stroke-dashoffset="' + (-offset).toFixed(2) + '" transform="rotate(-90 68 68)"><title>' + esc(x.cause) + ": " + x.count + "</title></circle>";
+          offset += dash;
+          return el;
+        }).join("");
+
+        const legend = counts.map(function (x) {
+          return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;">' +
+            '<span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:9px;height:9px;border-radius:3px;background:' + x.color + ';flex-shrink:0;"></span>' + esc(x.cause) + "</span><strong>" + x.count + "</strong></div>";
+        }).join("");
+
+        container.innerHTML = '<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;">' +
+          '<svg viewBox="0 0 136 136" style="width:132px;height:132px;flex-shrink:0;">' + slices +
+          '<text x="68" y="66" text-anchor="middle" font-size="18" font-weight="800" fill="var(--text)">' + total + "</text>" +
+          '<text x="68" y="81" text-anchor="middle" font-size="10" fill="var(--text-muted)">Entries</text></svg>' +
+          '<div style="display:flex;flex-direction:column;gap:6px;flex:1;min-width:150px;">' + legend + "</div></div>";
+      }
+
+      /* ==================== 9. SYLLABUS VIEW ==================== */
+      const ICON_EDIT = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>';
+      const ICON_TRASH = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>';
+
+      function renderPaperPills(containerId, currentVal, actionName) {
+        const vis = getVisiblePapers();
+        let html = '<button type="button" class="paper-pill ' + (currentVal === "all" ? "active" : "") + '" data-action="' + actionName + '" data-paper="all">All Papers</button>';
+        vis.forEach(function (p) {
+          html += '<button type="button" class="paper-pill ' + (currentVal === p.id ? "active" : "") + '" data-action="' + actionName + '" data-paper="' + p.id + '">' + esc(p.short) + "</button>";
+        });
+        document.getElementById(containerId).innerHTML = html;
+      }
+
+      function renderSyllabus() {
+        renderPaperPills("syl-paper-pills", activeSylPaper, "set-syl-paper");
+        const q = document.getElementById("syl-search").value.toLowerCase().trim();
+        const stF = document.getElementById("syl-status-filter").value;
+        const visIds = getVisiblePapers().map(function (p) { return p.id; });
+        const container = document.getElementById("syllabus-list");
+
+        let html = "";
+        state.syllabus.forEach(function (mod) {
+          if (visIds.indexOf(mod.paperId) < 0) return;
+          if (activeSylPaper !== "all" && mod.paperId !== activeSylPaper) return;
+          const paper = PAPER_MAP[mod.paperId] || PAPERS[0];
+          const allTopics = mod.topics || [];
+          const modMatch = q && (mod.title + " " + paper.name).toLowerCase().indexOf(q) >= 0;
+
+          const filteredTopics = allTopics.filter(function (t) {
+            if (q && !modMatch && t.name.toLowerCase().indexOf(q) < 0) return false;
+            if (stF === "pyq-pending" && t.pyqs) return false;
+            if (stF !== "all" && stF !== "pyq-pending" && getTopicMastery(t) !== stF) return false;
+            return true;
+          });
+          if ((q || stF !== "all") && !filteredTopics.length && !modMatch) return;
+
+          const doneCount = allTopics.filter(function (t) { return getTopicMastery(t) !== "Not Started"; }).length;
+          const pct = allTopics.length ? Math.round((doneCount / allTopics.length) * 100) : 0;
+          const isCollapsed = collapsedModules[mod.id] !== undefined ? collapsedModules[mod.id] : (activeSylPaper === "all" && !q && stF === "all");
+          const pracLabel = paper.mode === "prelims" ? "MCQs" : "Ans";
+
+          const topicsHtml = filteredTopics.length
+            ? filteredTopics.map(function (t) {
+                const st = getTopicMastery(t);
+                const stCls = st === "Mastered" ? "badge-success" : (st === "Revised" ? "badge-primary" : (st === "In Progress" ? "badge-info" : "badge-neutral"));
+                const boxes = [["r1", "R1"], ["r2", "R2"], ["r3", "R3"], ["notes", "Notes"], ["pyqs", "PYQs"], ["prac", pracLabel]].map(function (pair) {
+                  return '<label class="chk-label"><input type="checkbox" data-tp-check="1" data-mod="' + mod.id + '" data-tp="' + t.id + '" data-key="' + pair[0] + '"' + (t[pair[0]] ? " checked" : "") + " />" + pair[1] + "</label>";
+                }).join("");
+
+                return '<div class="topic-row"><div><div class="topic-name">' + esc(t.name) + '</div>' +
+                  '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;"><span class="badge ' + stCls + '">' + st + "</span></div></div>" +
+                  '<div class="topic-controls"><div class="chk-group">' + boxes + '</div>' +
+                  '<div class="topic-btns">' +
+                  '<button type="button" class="btn btn-secondary btn-xs" data-action="quick-test" data-paper="' + mod.paperId + '" data-title="' + esc(t.name) + '">+ Test</button>' +
+                  '<button type="button" class="icon-btn icon-btn-sm" title="Edit Topic" data-action="edit-topic" data-mod="' + mod.id + '" data-tp="' + t.id + '">' + ICON_EDIT + "</button>" +
+                  '<button type="button" class="icon-btn icon-btn-sm icon-btn-danger" title="Delete Topic" data-action="delete-topic" data-mod="' + mod.id + '" data-tp="' + t.id + '">' + ICON_TRASH + "</button>" +
+                  "</div></div></div>";
+              }).join("")
+            : '<div class="empty-state" style="padding:14px;">No topics in this module yet.</div>';
+
+          html += '<div class="module-card"><button type="button" class="module-header" data-action="toggle-module" data-mod="' + mod.id + '">' +
+            '<div class="module-header-top"><div class="module-title-wrap"><span class="badge ' + paper.badge + '">' + esc(paper.short) + "</span>" +
+            '<span class="module-title">' + esc(mod.title) + "</span></div>" +
+            '<span style="font-size:12px;font-weight:700;color:var(--text-muted);white-space:nowrap;">' + doneCount + "/" + allTopics.length + " (" + pct + "%) " + (isCollapsed ? "▸" : "▾") + "</span></div>" +
+            '<div class="progress-track"><div class="progress-fill" style="width:' + pct + "%;background:" + paper.color + ';"></div></div></button>' +
+            '<div class="module-body ' + (isCollapsed ? "collapsed" : "") + '">' +
+              '<div class="module-manage-bar"><span class="module-manage-label">Manage Module</span>' +
+              '<div class="module-manage-actions">' +
+              '<button type="button" class="btn btn-secondary btn-xs" data-action="edit-module" data-mod="' + mod.id + '">Edit Module</button>' +
+              '<button type="button" class="btn btn-danger-soft btn-xs" data-action="delete-module" data-mod="' + mod.id + '">Delete Module</button>' +
+              "</div></div>" +
+              topicsHtml +
+              '<div class="module-footer-bar"><button type="button" class="btn btn-secondary btn-xs" data-action="add-topic-to-mod" data-paper="' + mod.paperId + '" data-mod="' + mod.id + '">+ Add Topic to this Module</button></div>' +
+            "</div></div>";
+        });
+
+        container.innerHTML = html || '<div class="card empty-state">No modules or topics match your current filter.</div>';
+      }
+
+      /* ==================== 10. TESTS VIEW & DUAL-MODE MODAL ==================== */
+      function renderTests() {
+        renderPaperPills("test-paper-pills", activeTestPaper, "set-test-paper");
+        const q = document.getElementById("test-search").value.toLowerCase().trim();
+        const sort = document.getElementById("test-sort").value;
+        const visIds = getVisiblePapers().map(function (p) { return p.id; });
+
+        const list = state.tests.filter(function (t) {
+          if (visIds.indexOf(t.paperId) < 0) return false;
+          if (activeTestPaper !== "all" && t.paperId !== activeTestPaper) return false;
+          if (q && (t.title + " " + (t.source || "") + " " + (t.notes || "")).toLowerCase().indexOf(q) < 0) return false;
+          return true;
+        });
+
+        list.sort(function (a, b) {
+          if (sort === "date-desc") return String(b.date).localeCompare(String(a.date));
+          if (sort === "date-asc") return String(a.date).localeCompare(String(b.date));
+          if (sort === "score-desc") return calcTestMetrics(b).scorePct - calcTestMetrics(a).scorePct;
+          return calcTestMetrics(a).scorePct - calcTestMetrics(b).scorePct;
+        });
+
+        const container = document.getElementById("tests-list");
+        if (!list.length) {
+          container.innerHTML = '<div class="card empty-state"><p style="margin-bottom:12px;">No tests logged in this view yet.</p><button type="button" class="btn btn-primary btn-sm" data-action="open-test-modal">+ Log Your First Test</button></div>';
+          return;
+        }
+
+        container.innerHTML = list.map(function (t) {
+          const p = PAPER_MAP[t.paperId] || PAPERS[0];
+          const m = calcTestMetrics(t);
+          const tgt = getTargetForPaper(t.paperId);
+          const pass = m.scorePct >= tgt;
+          const reviewed = t.reviewStatus === "Reviewed";
+
+          const statsHtml = m.mode === "prelims"
+            ? '<div><div class="stat-mini-label">Net Marks</div><div class="stat-mini-val">' + m.netMarks.toFixed(2) + "/" + m.maxMarks + "</div></div>" +
+              '<div><div class="stat-mini-label">C / W / U</div><div class="stat-mini-val"><span style="color:var(--success);">' + m.correct + '</span>/<span style="color:var(--danger);">' + m.wrong + "</span>/" + m.unatt + "</div></div>" +
+              '<div><div class="stat-mini-label">Accuracy</div><div class="stat-mini-val">' + m.accuracyPct.toFixed(0) + "%</div></div>" +
+              '<div><div class="stat-mini-label">Target</div><div class="stat-mini-val">' + tgt + "%</div></div>"
+            : '<div><div class="stat-mini-label">Marks</div><div class="stat-mini-val">' + m.marksScored + "/" + m.maxMarks + "</div></div>" +
+              '<div><div class="stat-mini-label">Attempted</div><div class="stat-mini-val">' + m.qsAttempted + "/" + m.totalQs + " Qs</div></div>" +
+              '<div><div class="stat-mini-label">Time</div><div class="stat-mini-val">' + (t.timeMins ? t.timeMins + "m" : "—") + "</div></div>" +
+              '<div><div class="stat-mini-label">Target</div><div class="stat-mini-val">' + tgt + "%</div></div>";
+
+          return '<div class="test-card"><div class="test-card-top"><div style="min-width:0;">' +
+            '<div class="test-meta"><span class="badge ' + p.badge + '">' + esc(p.short) + "</span>" +
+            '<span class="badge badge-neutral">' + (m.mode === "prelims" ? "Objective" : "Descriptive") + "</span>" +
+            "<span>" + esc(t.date) + "</span>" + (t.source ? "<span>· " + esc(t.source) + "</span>" : "") +
+            '</div><div class="test-title">' + esc(t.title) + "</div></div>" +
+            '<span class="badge ' + (pass ? "badge-success" : "badge-danger") + '">' + m.scorePct.toFixed(1) + "%</span></div>" +
+            '<div class="test-stats-strip">' + statsHtml + "</div>" +
+            (t.notes ? '<div style="font-size:12.5px;color:var(--text-muted);background:var(--surface-alt);padding:8px 10px;border-radius:var(--radius-sm);">' + esc(t.notes) + "</div>" : "") +
+            '<div class="test-actions"><button type="button" class="badge ' + (reviewed ? "badge-success" : "badge-warning") + '" style="cursor:pointer;" data-action="toggle-test-review" data-id="' + t.id + '">' + (reviewed ? "✓ Reviewed" : "Pending Review") + "</button>" +
+            '<div style="display:flex;gap:6px;"><button type="button" class="btn btn-secondary btn-sm" data-action="edit-test" data-id="' + t.id + '">Edit</button>' +
+            '<button type="button" class="btn btn-danger-soft btn-sm" data-action="delete-test" data-id="' + t.id + '">Delete</button></div></div></div>';
+        }).join("");
+      }
+
+      function populateTestPresets(paperId, selectedPresetId) {
+        const p = PAPER_MAP[paperId] || PAPERS[0];
+        const sel = document.getElementById("t-preset");
+        const isPre = p.mode === "prelims";
+        const presets = isPre ? PRELIMS_PRESETS : MAINS_PRESETS;
+        sel.innerHTML = presets.map(function (pr) { return '<option value="' + pr.id + '">' + esc(pr.label) + "</option>"; }).join("");
+
+        document.getElementById("t-prelims-box").style.display = isPre ? "flex" : "none";
+        document.getElementById("t-pre-time-wrap").style.display = isPre ? "block" : "none";
+        document.getElementById("t-mains-box").style.display = isPre ? "none" : "flex";
+
+        if (selectedPresetId && presets.some(function (x) { return x.id === selectedPresetId; })) {
+          sel.value = selectedPresetId;
+        } else {
+          if (paperId === "pre_csat") sel.value = "csat_full";
+          else if (paperId === "mains_essay") sel.value = "m_essay";
+          else if (paperId === "qual_lang") sel.value = "m_qual";
+          else sel.value = presets[0].id;
+        }
+      }
+
+      function applySelectedPreset() {
+        const paperId = document.getElementById("t-paper").value;
+        const p = PAPER_MAP[paperId] || PAPERS[0];
+        const presetId = document.getElementById("t-preset").value;
+        if (p.mode === "prelims") {
+          const pr = PRELIMS_PRESETS.find(function (x) { return x.id === presetId; });
+          if (pr) document.getElementById("t-total-qs").value = pr.qs;
+        } else {
+          const pr = MAINS_PRESETS.find(function (x) { return x.id === presetId; });
+          if (pr) {
+            document.getElementById("t-max-marks").value = pr.max;
+            document.getElementById("t-qs-tot").value = pr.qs;
+            document.getElementById("t-qs-att").value = pr.qs;
+            document.getElementById("t-time-mins").value = pr.time;
+          }
+        }
+        recalcTestModal();
+      }
+
+      function recalcTestModal() {
+        const paperId = document.getElementById("t-paper").value;
+        const p = PAPER_MAP[paperId] || PAPERS[0];
+        if (p.mode === "prelims") {
+          const tot = Number(document.getElementById("t-total-qs").value) || 0;
+          const cor = Number(document.getElementById("t-correct").value) || 0;
+          const wrg = Number(document.getElementById("t-wrong").value) || 0;
+          const invalid = (cor + wrg) > tot;
+          document.getElementById("t-pre-err").style.display = invalid ? "block" : "none";
+          document.getElementById("t-save-btn").disabled = invalid;
+          const m = calcTestMetrics({ mode: "prelims", paperId: paperId, totalQs: tot, correct: cor, wrong: wrg });
+          document.getElementById("calc-pre-unatt").textContent = m.unatt;
+          document.getElementById("calc-pre-net").textContent = m.netMarks.toFixed(2) + " / " + m.maxMarks;
+          document.getElementById("calc-pre-pct").textContent = m.scorePct.toFixed(1) + "%";
+          document.getElementById("calc-pre-acc").textContent = m.accuracyPct.toFixed(0) + "%";
+        } else {
+          document.getElementById("t-save-btn").disabled = false;
+          const scored = Number(document.getElementById("t-marks-scored").value) || 0;
+          const maxM = Number(document.getElementById("t-max-marks").value) || 250;
+          const att = Number(document.getElementById("t-qs-att").value) || 0;
+          const tot = Number(document.getElementById("t-qs-tot").value) || 20;
+          const pct = maxM > 0 ? (scored / maxM) * 100 : 0;
+          document.getElementById("calc-m-score").textContent = scored + " / " + maxM;
+          document.getElementById("calc-m-pct").textContent = pct.toFixed(1) + "%";
+          document.getElementById("calc-m-comp").textContent = att + "/" + tot + " Qs";
+        }
+      }
+
+      function openTestModal(editId, prePaperId, preTitle) {
+        document.getElementById("test-form").reset();
+        document.getElementById("t-id").value = editId || "";
+
+        if (editId) {
+          const t = state.tests.find(function (x) { return x.id === editId; });
+          if (!t) return;
+          document.getElementById("test-modal-title").textContent = "Edit Test";
+          document.getElementById("t-paper").value = t.paperId;
+          populateTestPresets(t.paperId, t.presetId);
+          document.getElementById("t-date").value = t.date;
+          document.getElementById("t-source").value = t.source || "";
+          document.getElementById("t-title").value = t.title;
+          document.getElementById("t-review-status").value = t.reviewStatus || "Pending Review";
+          document.getElementById("t-notes").value = t.notes || "";
+          if (t.mode === "prelims") {
+            document.getElementById("t-total-qs").value = t.totalQs;
+            document.getElementById("t-correct").value = t.correct;
+            document.getElementById("t-wrong").value = t.wrong;
+            document.getElementById("t-pre-time").value = t.timeMins || "";
+          } else {
+            document.getElementById("t-marks-scored").value = t.marksScored;
+            document.getElementById("t-max-marks").value = t.maxMarks;
+            document.getElementById("t-qs-att").value = t.qsAttempted;
+            document.getElementById("t-qs-tot").value = t.totalQs;
+            document.getElementById("t-time-mins").value = t.timeMins || 180;
+          }
+        } else {
+          document.getElementById("test-modal-title").textContent = "Log UPSC CSE Test";
+          const defaultPaper = prePaperId || (activeSylPaper !== "all" ? activeSylPaper : (getVisiblePapers()[0] ? getVisiblePapers()[0].id : "pre_gs1"));
+          document.getElementById("t-paper").value = defaultPaper;
+          populateTestPresets(defaultPaper, "");
+          applySelectedPreset();
+          document.getElementById("t-date").value = new Date().toISOString().slice(0, 10);
+          if (preTitle) document.getElementById("t-title").value = preTitle;
+        }
+        recalcTestModal();
+        openModal("test-modal");
+      }
+
+      /* ==================== 11. REVIEW & MISTAKE NOTEBOOK ==================== */
+      function renderReview() {
+        const q = document.getElementById("mistake-search").value.toLowerCase().trim();
+        const pF = document.getElementById("mistake-paper-filter").value;
+        const sF = document.getElementById("mistake-status-filter").value;
+        const visIds = getVisiblePapers().map(function (p) { return p.id; });
+
+        const list = state.mistakes.filter(function (m) {
+          if (visIds.indexOf(m.paperId) < 0) return false;
+          if (pF !== "all" && m.paperId !== pF) return false;
+          if (sF !== "all" && m.status !== sF) return false;
+          if (q && (m.question + " " + m.fact + " " + m.cause).toLowerCase().indexOf(q) < 0) return false;
+          return true;
+        });
+
+        const container = document.getElementById("mistakes-list");
+        if (!list.length) {
+          container.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">No entries logged yet. Tap "+ Add Entry" to record a mistake, thinker, or value-add note.</div>';
+          return;
+        }
+
+        container.innerHTML = list.map(function (m) {
+          const p = PAPER_MAP[m.paperId] || PAPERS[0];
+          const cls = m.status === "Mastered" ? "mastered" : (m.status === "Revised" ? "revised" : "");
+          const btnCls = m.status === "Mastered" ? "btn-success-soft" : (m.status === "Revised" ? "btn-primary" : "btn-warning-soft");
+          return '<div class="mistake-card ' + cls + '">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">' +
+            '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+            '<span class="badge ' + p.badge + '">' + esc(p.short) + "</span>" +
+            '<span class="badge badge-neutral">' + esc(m.cause) + "</span>" +
+            '<span style="font-size:11px;color:var(--text-muted);">' + esc(m.date) + "</span></div>" +
+            '<div style="display:flex;gap:5px;">' +
+            '<button type="button" class="btn btn-xs ' + btnCls + '" data-action="cycle-mistake" data-id="' + m.id + '">' + esc(m.status) + "</button>" +
+            '<button type="button" class="btn btn-xs btn-secondary" data-action="edit-mistake" data-id="' + m.id + '">Edit</button>' +
+            '<button type="button" class="btn btn-xs btn-danger-soft" data-action="delete-mistake" data-id="' + m.id + '">✕</button></div></div>' +
+            '<div style="font-size:13px;"><strong>Missed / Concept:</strong> ' + esc(m.question) + "</div>" +
+            '<div class="mistake-fact"><strong>Correct Fact / Value-Add:</strong> ' + esc(m.fact) + "</div></div>";
+        }).join("");
+      }
+
+      /* ==================== 12. TOPIC & MODULE MODALS ==================== */
+      function populateModuleSelect(paperId, selectedModId) {
+        const mods = state.syllabus.filter(function (m) { return m.paperId === paperId; });
+        const sel = document.getElementById("tp-module");
+        sel.innerHTML = mods.map(function (m) { return '<option value="' + m.id + '">' + esc(m.title) + "</option>"; }).join("");
+        if (selectedModId && mods.some(function (m) { return m.id === selectedModId; })) sel.value = selectedModId;
+      }
+
+      function openTopicModal(prePaper, preMod, editTpId) {
+        const pId = prePaper || (activeSylPaper !== "all" ? activeSylPaper : (getVisiblePapers()[0] ? getVisiblePapers()[0].id : "pre_gs1"));
+        document.getElementById("tp-paper").value = pId;
+        populateModuleSelect(pId, preMod || "");
+        if (editTpId && preMod) {
+          const mod = state.syllabus.find(function (m) { return m.id === preMod; });
+          const tp = mod && (mod.topics || []).find(function (t) { return t.id === editTpId; });
+          if (!tp) return;
+          document.getElementById("topic-modal-title").textContent = "Edit / Move Topic";
+          document.getElementById("tp-save-btn").textContent = "Save Changes";
+          document.getElementById("tp-orig-mod").value = preMod;
+          document.getElementById("tp-edit-id").value = editTpId;
+          document.getElementById("tp-single-wrap").style.display = "block";
+          document.getElementById("tp-bulk-wrap").style.display = "none";
+          document.getElementById("tp-name-single").value = tp.name;
+        } else {
+          document.getElementById("topic-modal-title").textContent = "Add Topic(s)";
+          document.getElementById("tp-save-btn").textContent = "Add Topic(s)";
+          document.getElementById("tp-orig-mod").value = "";
+          document.getElementById("tp-edit-id").value = "";
+          document.getElementById("tp-single-wrap").style.display = "none";
+          document.getElementById("tp-bulk-wrap").style.display = "block";
+          document.getElementById("tp-name-bulk").value = "";
+        }
+        openModal("topic-modal");
+      }
+
+      function openModuleModal(editModId) {
+        document.getElementById("module-form").reset();
+        document.getElementById("md-id").value = editModId || "";
+        if (editModId) {
+          const m = state.syllabus.find(function (x) { return x.id === editModId; });
+          if (!m) return;
+          document.getElementById("module-modal-title").textContent = "Edit Module";
+          document.getElementById("md-paper").value = m.paperId;
+          document.getElementById("md-title").value = m.title;
+          document.getElementById("md-topics-wrap").style.display = "none";
+        } else {
+          document.getElementById("module-modal-title").textContent = "Add Module / Unit";
+          document.getElementById("md-paper").value = activeSylPaper !== "all" ? activeSylPaper : (getVisiblePapers()[0] ? getVisiblePapers()[0].id : "pre_gs1");
+          document.getElementById("md-topics-wrap").style.display = "block";
+        }
+        openModal("module-modal");
+      }
+
+      function openMistakeModal(editId) {
+        document.getElementById("m-id").value = editId || "";
+        if (editId) {
+          const m = state.mistakes.find(function (x) { return x.id === editId; });
+          if (!m) return;
+          document.getElementById("mistake-modal-title").textContent = "Edit Entry";
+          document.getElementById("m-paper").value = m.paperId;
+          document.getElementById("m-date").value = m.date;
+          document.getElementById("m-cause").value = m.cause;
+          document.getElementById("m-status").value = m.status;
+          document.getElementById("m-question").value = m.question;
+          document.getElementById("m-fact").value = m.fact;
+        } else {
+          document.getElementById("mistake-modal-title").textContent = "Add Mistake / Value-Add";
+          document.getElementById("m-paper").value = getVisiblePapers()[0] ? getVisiblePapers()[0].id : "pre_gs1";
+          document.getElementById("m-date").value = new Date().toISOString().slice(0, 10);
+          document.getElementById("m-cause").value = ROOT_CAUSES[0];
+          document.getElementById("m-status").value = "Needs Revision";
+          document.getElementById("m-question").value = "";
+          document.getElementById("m-fact").value = "";
+        }
+        openModal("mistake-modal");
+      }
+
+      /* ==================== 13. BOOT & EVENT DELEGATION ==================== */
+      document.addEventListener("DOMContentLoaded", function () {
+        state = loadLocalState();
+        activeSheetUrl = safeGet(LS_URL_KEY) || "";
+        activeSyncCode = safeGet(LS_CODE_KEY) || "";
+
+        // Populate static dropdowns
+        const paperOpts = PAPERS.map(function (p) { return '<option value="' + p.id + '">' + esc(p.name) + "</option>"; }).join("");
+        ["t-paper", "tp-paper", "md-paper", "m-paper"].forEach(function (id) {
+          document.getElementById(id).innerHTML = paperOpts;
+        });
+        document.getElementById("mistake-paper-filter").innerHTML = '<option value="all">All Papers</option>' + paperOpts;
+        document.getElementById("m-cause").innerHTML = ROOT_CAUSES.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + "</option>"; }).join("");
+        document.getElementById("gas-code-preview").textContent = GAS_CODE_TEXT;
+
+        // Check URL params for 1-Click Quick-Connect
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const qUrl = params.get("url"), qCode = params.get("code");
+          if (isValidUrl(qUrl) && normalizeCode(qCode).length >= 3) {
+            saveSyncCreds(qUrl, normalizeCode(qCode));
+            if (window.history && window.history.replaceState) {
+              window.history.replaceState(null, "", window.location.pathname);
+            }
+          }
+        } catch (e) {}
+
+        // Click delegation
+        document.addEventListener("click", function (e) {
+          const target = e.target.closest("[data-action]");
+          if (!target) {
+            if (e.target.classList && e.target.classList.contains("modal-backdrop")) e.target.classList.remove("open");
+            return;
+          }
+          const action = target.getAttribute("data-action");
+
+          if (action === "switch-tab") switchTab(target.getAttribute("data-tab"));
+          else if (action === "set-stage") setStage(target.getAttribute("data-stage"));
+          else if (action === "set-syl-paper") { activeSylPaper = target.getAttribute("data-paper"); renderSyllabus(); }
+          else if (action === "set-test-paper") { activeTestPaper = target.getAttribute("data-paper"); renderTests(); }
+          else if (action === "jump-paper") {
+            activeStage = target.getAttribute("data-stage");
+            activeSylPaper = target.getAttribute("data-paper");
+            document.querySelectorAll(".stage-pill").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-stage") === activeStage); });
+            switchTab("syllabus");
+          }
+          else if (action === "toggle-theme") { state.darkMode = !state.darkMode; applyTheme(); saveState(); showToast(state.darkMode ? "Dark mode" : "Light mode"); }
+          else if (action === "open-modal") openModal(target.getAttribute("data-modal"));
+          else if (action === "close-modal") closeModal(target.getAttribute("data-modal"));
+          else if (action === "open-test-modal") openTestModal(null, "", "");
+          else if (action === "quick-test") openTestModal(null, target.getAttribute("data-paper"), target.getAttribute("data-title"));
+          else if (action === "edit-test") openTestModal(target.getAttribute("data-id"), "", "");
+          else if (action === "delete-test") {
+            const id = target.getAttribute("data-id");
+            openConfirm("Delete Test?", "Remove this test record permanently?", function () {
+              state.tests = state.tests.filter(function (t) { return t.id !== id; });
+              saveState(); renderAll(); showToast("Test deleted");
+            });
+          }
+          else if (action === "toggle-test-review") {
+            const t = state.tests.find(function (x) { return x.id === target.getAttribute("data-id"); });
+            if (t) { t.reviewStatus = t.reviewStatus === "Reviewed" ? "Pending Review" : "Reviewed"; saveState(); renderAll(); showToast("Marked " + t.reviewStatus); }
+          }
+          else if (action === "toggle-module") {
+            const mid = target.getAttribute("data-mod");
+            const cur = collapsedModules[mid] !== undefined ? collapsedModules[mid] : (activeSylPaper === "all");
+            collapsedModules[mid] = !cur;
+            renderSyllabus();
+          }
+          else if (action === "open-topic-modal") openTopicModal("", "", "");
+          else if (action === "add-topic-to-mod") openTopicModal(target.getAttribute("data-paper"), target.getAttribute("data-mod"), "");
+          else if (action === "edit-topic") {
+            const mid = target.getAttribute("data-mod"), tid = target.getAttribute("data-tp");
+            const mod = state.syllabus.find(function (m) { return m.id === mid; });
+            if (mod) openTopicModal(mod.paperId, mid, tid);
+          }
+          else if (action === "delete-topic") {
+            const mid = target.getAttribute("data-mod"), tid = target.getAttribute("data-tp");
+            const mod = state.syllabus.find(function (m) { return m.id === mid; });
+            const tp = mod && (mod.topics || []).find(function (t) { return t.id === tid; });
+            if (!mod || !tp) return;
+            openConfirm("Delete Topic?", "Remove \"" + tp.name + "\" from " + mod.title + "?", function () {
+              mod.topics = mod.topics.filter(function (t) { return t.id !== tid; });
+              saveState(); renderAll(); showToast("Topic deleted");
+            });
+          }
+          else if (action === "open-module-modal") openModuleModal("");
+          else if (action === "edit-module") openModuleModal(target.getAttribute("data-mod"));
+          else if (action === "delete-module") {
+            const mid = target.getAttribute("data-mod");
+            const mod = state.syllabus.find(function (m) { return m.id === mid; });
+            if (!mod) return;
+            openConfirm("Delete Module?", "Remove \"" + mod.title + "\" and all " + (mod.topics || []).length + " topics inside it?", function () {
+              state.syllabus = state.syllabus.filter(function (m) { return m.id !== mid; });
+              saveState(); renderAll(); showToast("Module deleted");
+            });
+          }
+          else if (action === "open-mistake-modal") openMistakeModal(null);
+          else if (action === "edit-mistake") openMistakeModal(target.getAttribute("data-id"));
+          else if (action === "cycle-mistake") {
+            const m = state.mistakes.find(function (x) { return x.id === target.getAttribute("data-id"); });
+            if (m) {
+              const order = ["Needs Revision", "Revised", "Mastered"];
+              m.status = order[(order.indexOf(m.status) + 1) % order.length];
+              saveState(); renderAll(); showToast("Status: " + m.status);
+            }
+          }
+          else if (action === "delete-mistake") {
+            const id = target.getAttribute("data-id");
+            state.mistakes = state.mistakes.filter(function (m) { return m.id !== id; });
+            saveState(); renderAll(); showToast("Entry deleted");
+          }
+          else if (action === "gen-code") {
+            const el = document.getElementById(target.getAttribute("data-target"));
+            if (el) el.value = "cse-" + Math.floor(1000 + Math.random() * 9000);
+          }
+          else if (action === "connect-sheet") {
+            const url = document.getElementById(target.getAttribute("data-url-input")).value.trim();
+            const code = normalizeCode(document.getElementById(target.getAttribute("data-code-input")).value);
+            if (!isValidUrl(url)) { showToast("Enter a valid https://script.google.com/.../exec URL"); return; }
+            if (code.length < 3) { showToast("Sync Code must be at least 3 characters"); return; }
+            saveSyncCreds(url, code);
+            pullFromSheet(false);
+          }
+          else if (action === "disconnect-sheet") {
+            clearTimeout(syncDebounceTimer);
+            lastSyncedAt = ""; lastSyncError = "";
+            saveSyncCreds("", "");
+            showToast("Disconnected from Google Sheets");
+          }
+          else if (action === "push-sheet") pushToSheet(false);
+          else if (action === "pull-sheet") pullFromSheet(false);
+          else if (action === "copy-quick-link") {
+            if (!isConnected()) return;
+            const link = window.location.origin + window.location.pathname + "?url=" + encodeURIComponent(activeSheetUrl) + "&code=" + encodeURIComponent(activeSyncCode);
+            copyText(link, "Quick-Connect link copied!");
+          }
+          else if (action === "copy-gas-code") {
+            e.preventDefault();
+            copyText(GAS_CODE_TEXT, "Code.gs copied! Paste into Google Sheet → Extensions → Apps Script.");
+          }
+          else if (action === "copy-backup") {
+            const txt = JSON.stringify(state);
+            document.getElementById("backup-text-area").value = txt;
+            copyText(txt, "Backup JSON copied!");
+          }
+          else if (action === "restore-backup") {
+            const raw = document.getElementById("backup-text-area").value.trim();
+            if (!raw) { showToast("Paste JSON backup first."); return; }
+            try {
+              const p = JSON.parse(raw);
+              if (!Array.isArray(p.syllabus)) throw new Error("Invalid");
+              state = p; saveState(); applyTheme(); renderAll(); closeModal("data-modal");
+              showToast("Backup restored!");
+            } catch (err) { showToast("Invalid JSON backup."); }
+          }
+          else if (action === "export-json") {
+            const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url; a.download = "upsc_cse_master_backup_" + new Date().toISOString().slice(0, 10) + ".json";
+            a.click(); URL.revokeObjectURL(url); showToast("JSON downloaded!");
+          }
+          else if (action === "clear-all") {
+            closeModal("data-modal");
+            openConfirm("Reset All Data?", "This resets all progress, tests, and mistakes back to the default UPSC CSE syllabus.", function () {
+              state = createBlankState(state.darkMode);
+              saveState(); renderAll(); showToast("Reset complete");
+            });
+          }
+          else if (action === "confirm-ok") {
+            closeModal("confirm-modal");
+            if (typeof confirmCallback === "function") { const fn = confirmCallback; confirmCallback = null; fn(); }
+          }
+        });
+
+        // Change & Input delegation
+        document.addEventListener("change", function (e) {
+          const el = e.target;
+          if (el.getAttribute("data-tp-check") === "1") {
+            const mod = state.syllabus.find(function (m) { return m.id === el.getAttribute("data-mod"); });
+            const tp = mod && (mod.topics || []).find(function (t) { return t.id === el.getAttribute("data-tp"); });
+            if (tp) { tp[el.getAttribute("data-key")] = el.checked; saveState(); renderSyllabus(); }
+          }
+          else if (el.id === "tgt-pre" || el.id === "tgt-mains" || el.id === "tgt-soc") {
+            state.targets.prelims = Number(document.getElementById("tgt-pre").value) || 55;
+            state.targets.mains = Number(document.getElementById("tgt-mains").value) || 45;
+            state.targets.sociology = Number(document.getElementById("tgt-soc").value) || 60;
+            saveState(); renderAll(); showToast("Targets updated");
+          }
+          else if (el.id === "syl-status-filter") renderSyllabus();
+          else if (el.id === "test-sort") renderTests();
+          else if (el.id === "mistake-paper-filter" || el.id === "mistake-status-filter") renderReview();
+          else if (el.id === "t-paper") { populateTestPresets(el.value, ""); applySelectedPreset(); }
+          else if (el.id === "t-preset") applySelectedPreset();
+          else if (el.id === "tp-paper") populateModuleSelect(el.value, "");
+          else if (el.id === "import-json-input") {
+            const file = el.files && el.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+              try {
+                const p = JSON.parse(ev.target.result);
+                if (!Array.isArray(p.syllabus)) throw new Error("Invalid");
+                state = p; saveState(); applyTheme(); renderAll(); closeModal("data-modal");
+                showToast("JSON backup imported!");
+              } catch (err) { showToast("Invalid JSON file."); }
+            };
+            reader.readAsText(file);
+            el.value = "";
+          }
+        });
+
+        document.addEventListener("input", function (e) {
+          const id = e.target.id;
+          if (id === "syl-search") renderSyllabus();
+          else if (id === "test-search") renderTests();
+          else if (id === "mistake-search") renderReview();
+          else if (["t-total-qs", "t-correct", "t-wrong", "t-marks-scored", "t-max-marks", "t-qs-att", "t-qs-tot"].indexOf(id) >= 0) recalcTestModal();
+        });
+
+        // Forms
+        document.getElementById("test-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          const id = document.getElementById("t-id").value;
+          const paperId = document.getElementById("t-paper").value;
+          const p = PAPER_MAP[paperId] || PAPERS[0];
+          const presetId = document.getElementById("t-preset").value;
+          const presetEl = document.getElementById("t-preset");
+          const presetLabel = presetEl.options[presetEl.selectedIndex] ? presetEl.options[presetEl.selectedIndex].text : "";
+
+          const rec = {
+            id: id || ("t_" + Date.now()),
+            paperId: paperId,
+            mode: p.mode,
+            presetId: presetId,
+            presetLabel: presetLabel,
+            date: document.getElementById("t-date").value,
+            source: document.getElementById("t-source").value.trim(),
+            title: document.getElementById("t-title").value.trim(),
+            reviewStatus: document.getElementById("t-review-status").value,
+            notes: document.getElementById("t-notes").value.trim()
+          };
+          if (p.mode === "prelims") {
+            rec.totalQs = Number(document.getElementById("t-total-qs").value) || 100;
+            rec.correct = Number(document.getElementById("t-correct").value) || 0;
+            rec.wrong = Number(document.getElementById("t-wrong").value) || 0;
+            rec.timeMins = Number(document.getElementById("t-pre-time").value) || null;
+          } else {
+            rec.marksScored = Number(document.getElementById("t-marks-scored").value) || 0;
+            rec.maxMarks = Number(document.getElementById("t-max-marks").value) || 250;
+            rec.qsAttempted = Number(document.getElementById("t-qs-att").value) || 0;
+            rec.totalQs = Number(document.getElementById("t-qs-tot").value) || 20;
+            rec.timeMins = Number(document.getElementById("t-time-mins").value) || null;
+          }
+
+          if (id) {
+            const idx = state.tests.findIndex(function (x) { return x.id === id; });
+            if (idx >= 0) state.tests[idx] = rec;
+          } else {
+            state.tests.push(rec);
+          }
+          saveState(); closeModal("test-modal"); renderAll(); showToast(id ? "Test updated!" : "Test logged!");
+        });
+
+        document.getElementById("topic-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          const targetModId = document.getElementById("tp-module").value;
+          const origModId = document.getElementById("tp-orig-mod").value;
+          const editId = document.getElementById("tp-edit-id").value;
+          const targetMod = state.syllabus.find(function (m) { return m.id === targetModId; });
+          if (!targetMod) { showToast("Please select a module."); return; }
+
+          if (editId && origModId) {
+            const newName = document.getElementById("tp-name-single").value.trim();
+            if (!newName) { showToast("Topic name required."); return; }
+            const origMod = state.syllabus.find(function (m) { return m.id === origModId; });
+            const tp = origMod && (origMod.topics || []).find(function (t) { return t.id === editId; });
+            if (!tp) return;
+            tp.name = newName;
+            if (origModId !== targetModId) {
+              origMod.topics = origMod.topics.filter(function (t) { return t.id !== editId; });
+              targetMod.topics.push(tp);
+            }
+            collapsedModules[targetModId] = false;
+            saveState(); closeModal("topic-modal"); renderAll(); showToast("Topic updated!");
+          } else {
+            const lines = document.getElementById("tp-name-bulk").value.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+            if (!lines.length) { showToast("Enter at least one topic."); return; }
+            const now = Date.now();
+            lines.forEach(function (name, idx) {
+              targetMod.topics.push({ id: targetModId + "_t_" + now + "_" + idx, name: name, r1: false, r2: false, r3: false, notes: false, pyqs: false, prac: false });
+            });
+            collapsedModules[targetModId] = false;
+            saveState(); closeModal("topic-modal"); renderAll(); showToast(lines.length + " topic(s) added!");
+          }
+        });
+
+        document.getElementById("module-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          const id = document.getElementById("md-id").value;
+          const paperId = document.getElementById("md-paper").value;
+          const title = document.getElementById("md-title").value.trim();
+          if (!title) return;
+
+          if (id) {
+            const m = state.syllabus.find(function (x) { return x.id === id; });
+            if (m) { m.paperId = paperId; m.title = title; }
+            saveState(); closeModal("module-modal"); renderAll(); showToast("Module updated!");
+          } else {
+            const newId = paperId + "_m_" + Date.now();
+            const lines = document.getElementById("md-topics").value.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+            const topics = lines.map(function (name, idx) {
+              return { id: newId + "_t" + (idx + 1), name: name, r1: false, r2: false, r3: false, notes: false, pyqs: false, prac: false };
+            });
+            state.syllabus.push({ id: newId, paperId: paperId, title: title, topics: topics });
+            collapsedModules[newId] = false;
+            saveState(); closeModal("module-modal"); renderAll(); showToast("Module added!");
+          }
+        });
+
+        document.getElementById("mistake-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          const id = document.getElementById("m-id").value;
+          const entry = {
+            id: id || ("m_" + Date.now()),
+            paperId: document.getElementById("m-paper").value,
+            date: document.getElementById("m-date").value,
+            cause: document.getElementById("m-cause").value,
+            status: document.getElementById("m-status").value,
+            question: document.getElementById("m-question").value.trim(),
+            fact: document.getElementById("m-fact").value.trim()
+          };
+          if (id) {
+            const idx = state.mistakes.findIndex(function (x) { return x.id === id; });
+            if (idx >= 0) state.mistakes[idx] = entry;
+          } else {
+            state.mistakes.unshift(entry);
+          }
+          saveState(); closeModal("mistake-modal"); renderAll(); showToast("Entry saved!");
+        });
+
+        window.addEventListener("pagehide", function () {
+          if (hasPendingCloudSave && isConnected() && navigator.sendBeacon) {
+            const payload = buildSyncPayload();
+            navigator.sendBeacon(activeSheetUrl, new Blob([JSON.stringify({ action: "save", code: activeSyncCode, updatedAt: payload.updatedAt, payload: payload })], { type: "text/plain;charset=utf-8" }));
+          }
+        });
+
+        applyTheme();
+        updateSyncUI();
+        renderAll();
+        if (isConnected()) pullFromSheet(true);
+      });
+    })();
+  </script>
+</body>
+</html>
